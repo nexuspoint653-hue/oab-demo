@@ -282,8 +282,8 @@ body{min-height:0}
 .ct:hover{border-color:#111;box-shadow:0 12px 26px -16px rgba(0,0,0,.35)}
 .ct:active{transform:scale(.98)}
 .ct-img{flex:1;min-height:0;background:#f3f3f3;display:grid;place-items:center;overflow:hidden}
-.ct-img img{width:100%;height:100%;object-fit:contain;transform:scale(1.18);transition:transform .5s var(--ease)}
-.ct:hover .ct-img img{transform:scale(1.26)}
+.ct-img img{width:100%;height:100%;object-fit:contain;padding:4px 8px;box-sizing:border-box;transform:scale(1);transition:transform .5s var(--ease)}
+.ct:hover .ct-img img{transform:scale(1.04)}
 .ct-any .ct-img svg{width:clamp(22px,4dvh,34px);height:auto;color:#111}
 .ct-b{padding:clamp(6px,1dvh,10px) 12px clamp(7px,1.2dvh,12px);display:block}
 .ct-b b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
@@ -416,7 +416,7 @@ function paint(){
    <div class="row2"><div class="fld"><label for="fn">First name</label><input id="fn" autocomplete="given-name" value="${esc(a.first||'')}"><div class="err">Enter your first name</div></div>
    <div class="fld"><label for="ln">Last name</label><input id="ln" autocomplete="family-name" value="${esc(a.last||'')}"><div class="err">Enter your last name</div></div></div>
    <div class="fld"><label for="ph">Mobile phone</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(313) 555-0123" value="${esc(a.phone||'')}"><div class="err">Enter a 10-digit phone number</div></div>
-   <div class="fld"><label for="em">Email <small>(optional)</small></label><input id="em" type="email" inputmode="email" autocomplete="email" value="${esc(a.email||'')}"><div class="err">Check your email</div></div>
+   <div class="fld"><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="${esc(a.email||'')}"><div class="err">Enter a valid email</div></div>
    <p class="consent">By tapping “See my options” you agree O Auto Brokers may call or text you about your request. Pre-qualification is not a credit approval.</p>
    <button class="go" type="submit">See my options ${AR}</button>
   </form>
@@ -445,7 +445,7 @@ function bind(s){
    if(!fn.value.trim()){fn.classList.add('bad');bad=bad||fn}
    if(!ln.value.trim()){ln.classList.add('bad');bad=bad||ln}
    if(ph.value.replace(/\D/g,'').length!==10){ph.classList.add('bad');bad=bad||ph}
-   if(em.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.classList.add('bad');bad=bad||em}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())){em.classList.add('bad');bad=bad||em}
    if(bad){bad.focus();return}
    Object.assign(st.a,{first:fn.value.trim(),last:ln.value.trim(),phone:ph.value,email:em.value.trim()});done()};
   setTimeout(()=>{const f=$('#fn');f&&!f.value&&innerWidth>960&&f.focus()},400);
@@ -459,7 +459,7 @@ function done(){
  const lead={id:'L'+Date.now().toString(36).toUpperCase(),at:new Date().toISOString(),program:a.program,tier:t,score:pts,source:SRC,answers:{...a}};
  try{const L=JSON.parse(localStorage.getItem('oab_leads')||'[]');L.unshift(lead);localStorage.setItem('oab_leads',JSON.stringify(L.slice(0,200)));localStorage.removeItem('oab_form_draft')}catch(e){}
  track('lead',(st.prog&&st.prog.k)+':'+t);
- const body=`Hi O Auto Brokers, I just pre-qualified online.\nName: ${a.first} ${a.last}\nPhone: ${a.phone}\nProgram: ${a.program}\nCredit: ${a.score}\nIncome: ${a.income}/mo\nDown: ${a.down}\nLooking for: ${a.vehicle}, about $${a.budget}/mo`;
+ const body=`Hi O Auto Brokers, I just pre-qualified online.\nName: ${a.first} ${a.last}\nPhone: ${a.phone}\nEmail: ${a.email}\nProgram: ${a.program}\nCredit: ${a.score}\nIncome: ${a.income}/mo\nDown: ${a.down}\nLooking for: ${a.vehicle}, about $${a.budget}/mo`;
  const sms='sms:+13135461388'+(/iPhone|iPad|Mac/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
  const h=new Date().getHours(),open=new Date().getDay()>0&&new Date().getDay()<6&&h>=11&&h<18;
  const T={A:[`You’re in great shape, ${name}.`,open?'You’re at the top of the list. Expect a call in the next 15 minutes.':'You’re at the top of the list. We’ll call you first thing when we open.'],
