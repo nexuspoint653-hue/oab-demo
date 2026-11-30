@@ -5027,7 +5027,7 @@ html[data-r="lease"] .wrap.inv{grid-template-columns:minmax(0,1fr)!important}
 }
 
 /* ===== programs light mode (06): page turns white while Programs is the active section ===== */
-#root main>section.pg12,.sdiv3.sd-pg{background-color:#060606!important;transition:background-color .8s cubic-bezier(.4,0,.2,1)}
+#root main>section.pg12,.sdiv3.sd-pg{background-color:#060606!important;transition:background-color 1s cubic-bezier(.4,0,.2,1)}
 html.pg-lt #root main>section.pg12,html.pg-lt .sdiv3.sd-pg{background-color:#F3F3F0!important}
 .sdiv3.sd-pg .sd3-in,.sdiv3.sd-pg .sd3-t,.sdiv3.sd-pg .sd3-r{transition:color .8s,border-color .8s,text-shadow .8s}
 html.pg-lt .sdiv3.sd-pg .sd3-in{border-top-color:#0000001f}
@@ -5055,9 +5055,6 @@ html.pg-lt .pg12-sub a:hover{color:var(--ct)}
 html.pg-lt .pg12-soon{border-color:#00000026;background:linear-gradient(90deg,#FBEDEE,#FFFFFF 60%)}
 html.pg-lt .pg12-soon b{color:#0B0B0C}
 html.pg-lt .pg12-soon>div span{color:#55555A}
-/* fade: white melts into black just above "Step 2 · Be ready" */
-#root main>section.pg12>.wrap{position:relative;z-index:1}
-.pg12-fade{position:absolute;left:0;right:0;bottom:0;top:var(--pgfade,100%);z-index:0;pointer-events:none;background:linear-gradient(180deg,#06060600 0,#0606064d calc(var(--pgfh,200px)*.3),#060606c7 calc(var(--pgfh,200px)*.7),#060606 var(--pgfh,200px))}
 @media (prefers-reduced-motion:reduce){.pg12,.sdiv3.sd-pg,.pg12 *{transition-duration:.01ms!important}}
 </style>
 <script>
@@ -5135,10 +5132,9 @@ const q=()=>{if(!t)t=requestAnimationFrame(run)};addEventListener('scroll',q,{pa
 (function(){const H=document.documentElement;
 function f(){const s=document.getElementById('programs');if(!s){H.classList.remove('pg-lt');return}
  const d=s.previousElementSibling,hasD=d&&d.classList.contains('sdiv3')&&d.offsetParent!==null;if(d&&d.classList.contains('sdiv3'))d.classList.add('sd-pg');
- const br=s.querySelector('.pg12-bring');let fd=s.querySelector('.pg12-fade');if(!fd){fd=document.createElement('div');fd.className='pg12-fade';s.prepend(fd)}
- const sr=s.getBoundingClientRect(),mid=innerHeight*.5,top=(hasD?d:s).getBoundingClientRect().top;
- const cut=br?br.getBoundingClientRect().top:sr.bottom;const so=s.querySelector('.pg12-soon');const fs=so?so.getBoundingClientRect().bottom+6:cut-120;s.style.setProperty('--pgfade',(fs-sr.top)+'px');s.style.setProperty('--pgfh',Math.max(110,cut-fs+40)+'px');
- H.classList.toggle('pg-lt',innerWidth>760&&top<mid&&cut>innerHeight*.72)}
+ const br=s.querySelector('.pg12-bring'),sr=s.getBoundingClientRect(),mid=innerHeight*.5,top=(hasD?d:s).getBoundingClientRect().top;
+ const cut=br?br.getBoundingClientRect().top:sr.bottom;
+ H.classList.toggle('pg-lt',innerWidth>760&&top<mid&&cut>innerHeight*.92)}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;f()})},{passive:true});addEventListener('resize',f);addEventListener('hashchange',()=>setTimeout(f,200));
 const root=document.getElementById('root');if(root)new MutationObserver(()=>setTimeout(f,150)).observe(root,{childList:true});setTimeout(f,300)})();
 </script>
