@@ -344,7 +344,7 @@ body{min-height:0}
 (()=>{
 const $=s=>document.querySelector(s);
 const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const PH=n=>'../photos/lp/'+n+'.jpg?v=2';
+const PH=n=>'../photos/lp/'+n+'.jpg?v=3';
 const PROGS=[
  {k:'c2c',t:'Credit to Car',ph:'rp-c2c',h:'Drive now. <em>Build credit while you do.</em>',p:'Credit to Car starts at $1,500 down. One client went from 540 to 793 in four months.',q:{id:'c2c_down',h:'Can you put $1,500 toward getting started?',p:'That’s the Credit to Car starting amount.',o:[['Yes, ready now',3],['Within 2 weeks',2],['Within a month',1],['Not right now',0]]}},
  {k:'mom',t:'Single Moms',ph:'rp-mom',h:'You hold it down. <em>We get you rolling.</em>',p:'Safe, reliable family cars with payments that fit a one-income home.',q:{id:'kids',h:'How many kids ride with you?',p:'So we match the right size and safety rating.',o:[['1',2],['2',2],['3',2],['4 or more',2]]}},
@@ -372,7 +372,7 @@ const params=new URLSearchParams(location.search);
 const SRC=(params.get('utm_source')||params.get('src')||document.referrer.replace(/^https?:\/\/(www\.)?([^/]+).*/,'$2')||'direct').toLowerCase();
 
 function steps(){const s=[{id:'prog'}];if(st.prog&&st.prog.q)s.push(Object.assign({k:st.prog.t},st.prog.q));s.push(SCORE,INCOME,DOWN,{id:'car'},{id:'contact'});return s}
-function setVis(ph,eb,h,p){const A=$('#visA'),B=$('#visB');const on=A.classList.contains('on')?A:B,off=on===A?B:A;const url=PH(ph);if(on.dataset.ph===ph)return txt();off.style.backgroundImage=`url("${url}")`;off.dataset.ph=ph;const im=new Image();im.onload=im.onerror=()=>{off.classList.add('on');on.classList.remove('on')};im.src=url;txt();function txt(){if(eb)$('#visEb').textContent=eb;if(h)$('#visH').innerHTML=h;if(p)$('#visP').textContent=p}}
+function setVis(ph,eb,h,p){const A=$('#visA'),B=$('#visB');const on=A.classList.contains('on')?A:B,off=on===A?B:A;const url=PH(ph);if(on.dataset.ph===ph)return txt();off.style.backgroundImage=`url("${url}")`;off.style.backgroundPosition=({'rp-truck2':'80% 40%'})[ph]||'';off.dataset.ph=ph;const im=new Image();im.onload=im.onerror=()=>{off.classList.add('on');on.classList.remove('on')};im.src=url;txt();function txt(){if(eb)$('#visEb').textContent=eb;if(h)$('#visH').innerHTML=h;if(p)$('#visP').textContent=p}}
 function save(){try{localStorage.setItem('oab_form_draft',JSON.stringify({i:st.i,a:st.a,k:st.prog&&st.prog.k,t:Date.now()}))}catch(e){}}
 function track(ev,v){try{const k='oab_lp_ev';const E=JSON.parse(localStorage.getItem(k)||'[]');E.push([Date.now(),ev,v,SRC]);localStorage.setItem(k,JSON.stringify(E.slice(-500)))}catch(e){}}
 
