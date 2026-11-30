@@ -344,7 +344,7 @@ body{min-height:0}
 (()=>{
 const $=s=>document.querySelector(s);
 const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-const PH=n=>'../photos/lp/'+n+'.jpg';
+const PH=n=>'../photos/lp/'+n+'.jpg?v=2';
 const PROGS=[
  {k:'c2c',t:'Credit to Car',ph:'rp-c2c',h:'Drive now. <em>Build credit while you do.</em>',p:'Credit to Car starts at $1,500 down. One client went from 540 to 793 in four months.',q:{id:'c2c_down',h:'Can you put $1,500 toward getting started?',p:'That’s the Credit to Car starting amount.',o:[['Yes, ready now',3],['Within 2 weeks',2],['Within a month',1],['Not right now',0]]}},
  {k:'mom',t:'Single Moms',ph:'rp-mom',h:'You hold it down. <em>We get you rolling.</em>',p:'Safe, reliable family cars with payments that fit a one-income home.',q:{id:'kids',h:'How many kids ride with you?',p:'So we match the right size and safety rating.',o:[['1',2],['2',2],['3',2],['4 or more',2]]}},
@@ -390,7 +390,7 @@ function paint(){
  }else if(s.id==='car'){
   const v=st.a.vehicle||'',b=+(st.a.budget||400);
   h=`<div class="q-k">Your car</div><h2 class="q-h">What are you looking to drive?</h2><p class="q-p">Pick a style and slide to a monthly payment that feels right.</p>
-  <div class="ctiles">${CARS.map(c=>`<button type="button" class="ct ${v===c.v?'sel':''} ${c.img?'':'ct-any'}" data-v="${c.v}"><span class="ct-img">${c.img?`<img src="../photos/studio/${c.img}.jpg?v=4" alt="${c.m}" loading="eager">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`}</span><span class="ct-b"><b>${c.t}</b><small>${c.m}</small></span><span class="dot"></span></button>`).join('')}</div>
+  <div class="ctiles">${CARS.map(c=>`<button type="button" class="ct ${v===c.v?'sel':''} ${c.img?'':'ct-any'}" data-v="${c.v}"><span class="ct-img">${c.img?`<img src="../photos/studio/${c.img}.jpg?v=5" alt="${c.m}" loading="eager">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`}</span><span class="ct-b"><b>${c.t}</b><small>${c.m}</small></span><span class="dot"></span></button>`).join('')}</div>
   <div class="budget"><div class="budget-h"><span>Monthly budget</span><b id="bv">$${b}<small> /mo</small></b></div><input type="range" id="bud" min="150" max="900" step="25" value="${b}" aria-label="Monthly budget"><div class="budget-s"><span>$150</span><span>$900+</span></div></div>
   <button type="button" class="go" id="next" ${v?'':'disabled'}>Continue ${AR}</button>`;
  }else if(s.id==='contact'){
