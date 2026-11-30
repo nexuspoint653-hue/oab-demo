@@ -5052,27 +5052,12 @@ html.pg-lt .pg12-tag{color:var(--cm)}
 html.pg-lt .pg12-sub a{color:var(--cs)}
 html.pg-lt .pg12-sub a:hover{color:var(--ct)}
 @media (max-width:760px){html.pg-lt .pg12-c{border-color:var(--cl)!important}}
-html.pg-lt .pg12-soon{border-color:#00000026;background:linear-gradient(90deg,#D7262B12,#FFFFFF 60%)}
+html.pg-lt .pg12-soon{border-color:#00000026;background:linear-gradient(90deg,#FBEDEE,#FFFFFF 60%)}
 html.pg-lt .pg12-soon b{color:#0B0B0C}
 html.pg-lt .pg12-soon>div span{color:#55555A}
-/* "Then bring these" checklist */
-html.pg-lt .pg12-bring{border-top-color:#0000001a}
-html.pg-lt .pg12-bring .pg12-bt,html.pg-lt .pg12-bring .dk2-h h2{color:#0B0B0C!important}
-html.pg-lt .pg12-bring .dk2-h p{color:#55555A}
-html.pg-lt .pg12-bring .dk2-mt{color:#77777C}
-html.pg-lt .pg12-bring .dk2-mt b{color:#0B0B0C}
-html.pg-lt .pg12-bring .dk2-meter>i{background:#0000001a}
-html.pg-lt .pg12-bring .sq.ol{border-color:#0B0B0C4d;color:#0B0B0C}
-html.pg-lt .pg12-bring .sq.ol:hover{background:#0B0B0C;color:#fff}
-html.pg-lt .pg12-bring .dk2-g{border-color:#0000001a;background:#fff}
-html.pg-lt .pg12-bring .dk2-i{color:#0B0B0C;border-color:#0000001a!important}
-html.pg-lt .pg12-bring .dk2-i:hover{background:#F6F6F4}
-html.pg-lt .pg12-bring .dk2-s{color:#6B6B70}
-html.pg-lt .pg12-bring .dk2-ic{color:#0B0B0Cb3}
-html.pg-lt .pg12-bring .dk2-ck{color:#77777C}
-html.pg-lt .pg12-bring .dk2-ck em{border-color:#0000004d}
-html.pg-lt .pg12-bring .dk2-i.on .dk2-ck{color:#0B0B0C}
-html.pg-lt .pg12-bring .dk2-i.on .dk2-ck em{border-color:var(--red)}
+/* fade: white melts into black just above "Step 2 · Be ready" */
+#root main>section.pg12>.wrap{position:relative;z-index:1}
+.pg12-fade{position:absolute;left:0;right:0;bottom:0;top:var(--pgfade,100%);z-index:0;pointer-events:none;background:linear-gradient(180deg,#06060600 0,#0606064d calc(var(--pgfh,200px)*.3),#060606c7 calc(var(--pgfh,200px)*.7),#060606 var(--pgfh,200px))}
 @media (prefers-reduced-motion:reduce){.pg12,.sdiv3.sd-pg,.pg12 *{transition-duration:.01ms!important}}
 </style>
 <script>
@@ -5150,8 +5135,10 @@ const q=()=>{if(!t)t=requestAnimationFrame(run)};addEventListener('scroll',q,{pa
 (function(){const H=document.documentElement;
 function f(){const s=document.getElementById('programs');if(!s){H.classList.remove('pg-lt');return}
  const d=s.previousElementSibling,hasD=d&&d.classList.contains('sdiv3')&&d.offsetParent!==null;if(d&&d.classList.contains('sdiv3'))d.classList.add('sd-pg');
- const mid=innerHeight*.5,top=(hasD?d:s).getBoundingClientRect().top,bot=s.getBoundingClientRect().bottom;
- H.classList.toggle('pg-lt',innerWidth>760&&top<mid&&bot>mid)}
+ const br=s.querySelector('.pg12-bring');let fd=s.querySelector('.pg12-fade');if(!fd){fd=document.createElement('div');fd.className='pg12-fade';s.prepend(fd)}
+ const sr=s.getBoundingClientRect(),mid=innerHeight*.5,top=(hasD?d:s).getBoundingClientRect().top;
+ const cut=br?br.getBoundingClientRect().top:sr.bottom;const so=s.querySelector('.pg12-soon');const fs=so?so.getBoundingClientRect().bottom+6:cut-120;s.style.setProperty('--pgfade',(fs-sr.top)+'px');s.style.setProperty('--pgfh',Math.max(110,cut-fs+40)+'px');
+ H.classList.toggle('pg-lt',innerWidth>760&&top<mid&&cut>innerHeight*.72)}
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;f()})},{passive:true});addEventListener('resize',f);addEventListener('hashchange',()=>setTimeout(f,200));
 const root=document.getElementById('root');if(root)new MutationObserver(()=>setTimeout(f,150)).observe(root,{childList:true});setTimeout(f,300)})();
 </script>
