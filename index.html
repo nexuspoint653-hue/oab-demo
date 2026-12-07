@@ -5145,3 +5145,16 @@ function f(){const s=document.getElementById('programs');if(!s){H.classList.remo
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;f()})},{passive:true});addEventListener('resize',f);addEventListener('hashchange',()=>setTimeout(f,200));
 const root=document.getElementById('root');if(root)new MutationObserver(()=>setTimeout(f,150)).observe(root,{childList:true});setTimeout(f,300)})();
 </script>
+<style>
+/* removed sections v1: White-glove service, We say yes (Credit to Car), The O experience */
+#root main>section.speed,#root main>section#credit,#root main>#about,
+#root main>.sdiv3:has(+section.speed),#root main>.sdiv3:has(+section#credit),#root main>.sdiv3:has(+#about){display:none!important}
+</style>
+<script>
+/* removed sections v1: renumber dividers, point old links at what's left */
+(function(){function fix(){const m=document.querySelector('#root main');if(!m)return;let n=0;
+ m.querySelectorAll(':scope>.sdiv3').forEach(d=>{if(getComputedStyle(d).display==='none'&&d.nextElementSibling&&getComputedStyle(d.nextElementSibling).display==='none')return;const e=d.querySelector('.sd3-n');if(e){n++;e.textContent=String(n).padStart(2,'0')}});
+ document.querySelectorAll('a[href="#credit"]').forEach(a=>a.setAttribute('href','#programs'));
+ document.querySelectorAll('a[href="#about"]').forEach(a=>a.setAttribute('href','#services'));}
+const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout(fix,120)).observe(r,{childList:true});setTimeout(fix,300);addEventListener('load',fix)})();
+</script>
