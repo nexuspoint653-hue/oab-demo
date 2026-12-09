@@ -4445,7 +4445,7 @@ vHome=function(){let h=_vHome0();
    inner=inner.replace(/<div class="dtip dk2-tip[\s\S]*$/,'').replace('<span class="eb">Be ready</span><h2>What to bring</h2>','<span class="eb">Step 2 · Be ready</span><h3 class="pg12-bt">Then bring these</h3>').replace('Have these ready and most approvals come back in 24 hours.','Have these 4 things and most approvals come back in 24 hours.');
    h=h.replace(/<section class="sec dk2" id="bring">[\s\S]*?<\/div><\/section>/,progHTML().replace('<!--BRING-->',`<div class="dk2 pg12-bring" id="bring">${inner}</div>`));}
   /* branded hero photo */
-  h=h.replace(/(id="heroPh"><img src=")[^"]*(" alt=")[^"]*("[^>]*?object-position:)[^"]*/,'$1'+'photos/hero/bmw-m4.jpg'+'$2BMW M4 Competition at dusk$324% 58%');
+  h=h.replace(/(id="heroPh"><img src=")[^"]*(" alt=")[^"]*("[^>]*?object-position:)[^"]*/,'$1'+'photos/hero/challenger.jpg?v=1'+'$2Red Dodge Challenger SRT in burnout smoke$350% 58%');
   /* trim copy */
   R('Lease or finance the car you actually want, even with bad credit, a repo, a bankruptcy or no credit at all.','Lease or finance the car you want, whatever your credit.');
   R('<p>Rebuild your score and drive while you do it. One client went from 540 to 793 in 4 months.</p>','<p>Drive now, build credit. One client went 540 to 793.</p>');
@@ -5145,6 +5145,7 @@ function f(){const s=document.getElementById('programs');if(!s){H.classList.remo
 let r=0;addEventListener('scroll',()=>{if(!r)r=requestAnimationFrame(()=>{r=0;f()})},{passive:true});addEventListener('resize',f);addEventListener('hashchange',()=>setTimeout(f,200));
 const root=document.getElementById('root');if(root)new MutationObserver(()=>setTimeout(f,150)).observe(root,{childList:true});setTimeout(f,300)})();
 </script>
+
 <style>
 /* removed sections v1: White-glove service, We say yes (Credit to Car), The O experience */
 #root main>section.speed,#root main>section#credit,#root main>#about,
@@ -5158,3 +5159,16 @@ const root=document.getElementById('root');if(root)new MutationObserver(()=>setT
  document.querySelectorAll('a[href="#about"]').forEach(a=>a.setAttribute('href','#services'));}
 const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout(fix,120)).observe(r,{childList:true});setTimeout(fix,300);addEventListener('load',fix)})();
 </script>
+<style>
+/* hero photo: client's red Challenger (from oautobrokers.org) */
+.bxh .ph img{animation:chIn 2s cubic-bezier(.16,.8,.2,1) .1s both!important;transform:none!important;filter:contrast(1.06) saturate(1.06) brightness(1.02)!important}
+@keyframes chIn{0%{opacity:0;transform:scale(1.06)}100%{opacity:.96;transform:none}}
+@media (min-width:801px){.bxh .ph img{width:112%!important;max-width:none!important;margin-left:-9%!important}}
+@media (max-width:800px){.bxh .ph img{opacity:.85!important;object-position:50% 70%!important;filter:brightness(.42) contrast(1.12) saturate(1.1)!important}}
+@media (prefers-reduced-motion:reduce){.bxh .ph img{animation:none!important;opacity:.96}}
+/* bigger logo in the nav, site-wide */
+.nav .logo .lg{width:66px!important;height:66px!important}
+.nav-in{height:84px!important}
+@media (max-width:1100px){.nav .logo .lg{width:58px!important;height:58px!important}.nav-in{height:76px!important}}
+@media (max-width:560px){.nav .logo .lg{width:52px!important;height:52px!important}.nav-in{height:68px!important}}
+</style>
