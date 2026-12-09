@@ -4329,20 +4329,85 @@ function progHTML(){return `<section class="sec dark pg12" id="programs"><div cl
   <!--BRING-->
 </div></section>`}
 
-function sellHTML(){return `<section class="sec white sl12" id="sell"><div class="wrap wide sl12-in">
-  <div class="sl12-l rv"><span class="eb">Car payment help</span><h2>Can’t afford your car anymore?</h2>
-    <p>We’ll help you find a way out. Financed or paid off, any make or model.</p>
-    <ul class="sl12-k">${['Same-day evaluations','Options that fit you','Financed or paid-off','Avoid repossession'].map(x=>`<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>
-    <button type="button" class="mtog mtog-r" data-t="sell" aria-expanded="false"><span>Get help with my car</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <a class="sl12-call" href="tel:${BIZ.textTel}">Or call ${BIZ.text}</a></div>
-  <form class="sl12-f rv" id="sellF" novalidate>
-    <b class="sl12-ft">Get help with my car</b>
-    <div class="sl12-row"><label><span>Year, make &amp; model</span><input id="slCar" value="2021 Jeep Grand Cherokee" required></label><label><span>Mileage</span><input id="slMi" value="48,000" inputmode="numeric"></label></div>
-    <div class="sl12-row"><label><span>Still financed?</span><select id="slFin"><option>Yes, I owe on it</option><option>No, it’s paid off</option></select></label><label><span>Phone</span><input id="slPh" type="tel" value="(313) 555-0110" required></label></div>
-    <button class="sq red" type="submit">Get help now ${ic('arrow')}</button>
-    <small>No obligation. We reply the same business day.</small>
-  </form>
+function sellHTML(){const sit=[['behind','Behind on payments'],['high','Payment’s too high'],['lease','Want out of my lease'],['repair','Big repair bill'],['cheap','Just want cheaper']];
+return `<section class="sec white sl12" id="sell"><div class="wrap wide sl13">
+  <div class="sl13-l rv"><span class="eb">Car payment help</span><h2>Can’t afford your car anymore?</h2>
+    <p>Two taps and a slider. See your way out right now, then a real person helps you take it.</p>
+    <div class="sl13-trust"><span><b>Same day</b>call back</span><span><b>Any</b>make or model</span><span><b>No</b>judgment</span></div>
+    <a class="sl13-call" href="tel:${BIZ.textTel}">Rather talk? Call ${BIZ.text}</a></div>
+  <div class="sl13-c rv" id="slTool">
+    <div class="sl13-q"><span class="sl13-k">01 · What’s going on?</span>
+      <div class="sl13-chips" role="radiogroup">${sit.map((x,i)=>`<button type="button" role="radio" aria-checked="${i?'false':'true'}" class="sl13-chip${i?'':' on'}" data-s="${x[0]}">${x[1]}</button>`).join('')}</div></div>
+    <div class="sl13-q"><div class="sl13-qh"><span class="sl13-k">02 · Your monthly payment</span><output class="sl13-pay" id="slPayO">$650</output></div>
+      <input class="sl13-rng" id="slPay" type="range" min="150" max="1500" step="25" value="650" aria-label="Monthly payment"></div>
+    <div class="sl13-q sl13-late" id="slLateQ"><span class="sl13-k">03 · How far behind?</span>
+      <div class="sl13-seg">${['1 month','2 months','3+ months'].map((x,i)=>`<button type="button" class="${i?'':'on'}" data-m="${i+1}">${x}</button>`).join('')}</div>
+      <div class="sl13-risk" id="slRisk"><i><b></b></i><span></span></div></div>
+    <div class="sl13-res"><span class="sl13-k">Your best ways out</span><div class="sl13-opts" id="slOpts"></div></div>
+    <form class="sl13-f" id="sellF" novalidate>
+      <input id="slPh" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your phone number" aria-label="Phone number" required>
+      <button class="sq red" type="submit">Text me my options ${ic('arrow')}</button>
+    </form>
+    <small class="sl13-fine">Estimates only, not an offer. No obligation, no credit pull.</small>
+  </div>
 </div></section>`}
+const SL_OPT={
+ trade:{t:'Trade down',d:'Swap into a reliable car with a smaller payment.',v:p=>'est. $'+Math.max(249,Math.round(p*.62/5)*5)+'/mo'},
+ refi:{t:'Refinance or restructure',d:'New terms with a lender that fits your situation.',v:p=>'est. $'+Math.round(p*.8/5)*5+'/mo'},
+ sell:{t:'We buy it, pay off the loan',d:'Hand us the keys. We handle the payoff and paperwork.',v:()=>'Walk away clean'},
+ lease:{t:'Lease transfer or early exit',d:'We find the cheapest way out of your lease contract.',v:()=>'Hand it off'},
+ rent:{t:'Long-term rental',d:'Keep moving while you reset. Upgrade any time.',v:()=>'$299/wk + ins.'},
+ c2c:{t:'Credit to Car reset',d:'Start fresh and build credit toward your next car.',v:()=>'$1,500 to start'}};
+const SL_RANK={behind:['sell','trade','rent'],high:['trade','refi','sell'],lease:['lease','trade','sell'],repair:['sell','trade','c2c'],cheap:['trade','refi','rent']};
+
+
+const PX=[
+ {k:'c2c',t:'Credit to Car',hook:'Drive now. Build credit. Upgrade.',who:['Rebuilding credit','First-time buyers','Need a car now'],how:['Start with $1,500 down','Drive a reliable car today','On-time payments build your score, then you upgrade'],only:'Transportation today and a credit plan toward the car you actually want, under one roof.',ph:['lp-c2c','lp-c2c-w']},
+ {k:'mom',t:'Single Moms',hook:'A car your family can count on.',who:['One-income homes','Any credit','Room for the kids'],how:['Tell us who rides with you','We match safe, reliable family cars','A payment that fits, credit help built in'],only:'Family-first matching with credit coaching included, not just a sale.',ph:['lp-mom','lp-hero']},
+ {k:'truck',t:'Truck Drivers',hook:'Your road income counts.',who:['W-2 company drivers','1099 contractors','Owner-operators'],how:['Tell us how you get paid','We go to lenders who read road income','Approved, even if you just started'],only:'Lenders who understand settlements, per diem and seasonal miles.',ph:['lp-truck','lp-truck-w']},
+ {k:'credit',t:'Challenged Credit',hook:'Repo, bankruptcy, collections? Still a yes.',who:['Repo or bankruptcy','Collections','No credit at all'],how:['Share what’s on your report','We go straight to lenders who say yes','Most answers within 24 hours'],only:'Drive today and rebuild toward the car you really want.',ph:['lp-credit','lp-c2c-w']},
+ {k:'vet',t:'Veterans',hook:'Thank you. Let us handle the car.',who:['Veterans','Active duty, reserve, guard','Military spouses'],how:['Tell us your branch and status','Priority scheduling','Lenders who understand military pay'],only:'A program built for service members, with priority handling start to finish.',ph:['lp-vet','lp-vet2']},
+ {k:'nurse',t:'Nurses',hook:'Long shifts need a car that starts.',who:['RN · LPN · CNA','Travel nurses','Night and weekend shifts'],how:['Tell us your role','Approvals built around your schedule','A car that starts every time'],only:'Shift-friendly approvals and appointments that work around your schedule.',ph:['lp-nurse','lp-nurse']},
+ {k:'inf',t:'Influencers',hook:'Drive something worth posting.',who:['Creators','Influencers','Personal brands'],how:['Show us your platform','Creator-friendly financing','Real content partnerships with OAB'],only:'Financing plus content collabs. Your audience is part of the deal.',ph:['lp-inf','lp-inf-w']}];
+const PX_CUES={"c2c":[23.59,[[0.35,3.38,"This is Credit to Car, from O Auto Brokers."],[3.8,8.54,"Start with fifteen hundred down, and drive away in a reliable car now."],[8.96,14.5,"Every on-time payment builds your credit, so your next car is the one you actually want."],[14.92,18.78,"No dealership runaround. One concierge, start to finish."],[19.2,23.17,"Answer a few questions, and we'll show you what you qualify for."]]],"mom":[21.88,[[0.35,2.48,"Single moms, this one is for you."],[2.9,7.36,"School drop-offs, work, groceries. You need a car you can count on."],[7.78,15.12,"We match safe, reliable family cars with payments that fit a one-income home, and credit help comes built in."],[15.54,17.91,"You hold it down. We'll get you rolling."],[18.33,21.46,"Answer a few quick questions to see your options."]]],"truck":[19.93,[[0.35,2.91,"Truck drivers, you keep this country moving."],[3.33,10.28,"W-2, 1099, or owner-operator. Every kind of road income counts with us."],[10.7,15.82,"We work with lenders who understand how you get paid, even if you're just starting out."],[16.24,19.51,"Tell us how you get paid, and we'll find the right fit."]]],"credit":[21.44,[[0.35,3.29,"Repo? Bankruptcy? Collections? You're still a yes."],[3.71,7.98,"Low scores, no credit, or a rough past. That's every day for us."],[8.4,13.61,"We know which lenders say yes, and most answers come back within twenty-four hours."],[14.03,18.38,"Get transportation today, and rebuild toward the car you really want."],[18.8,21.02,"Let's start with what's on your report."]]],"vet":[21.34,[[0.35,4.4,"To every veteran and military family, thank you for your service."],[4.82,11.1,"Our Veterans Program gives you priority scheduling, and lenders who understand military pay."],[11.52,16.59,"Active duty, reserve, guard, or military spouse. Your service counts here."],[17.01,20.92,"Let us take care of the car, so you can take care of what matters."]]],"nurse":[20.61,[[0.35,4.06,"Nurses, you take care of everyone. Let us take care of you."],[4.48,11.52,"RN, LPN, CNA, or travel nurse. Your income counts, even with night and weekend shifts."],[11.94,17.15,"We build approvals around your schedule, and get you into a car that starts every time."],[17.57,20.19,"Tell us your role, and we'll match you in minutes."]]],"inf":[17.75,[[0.35,2.76,"Creators, drive something worth posting."],[3.18,9.05,"Our Influencers Package pairs creator-friendly financing with real content partnerships."],[9.47,12.67,"Your audience is your business, and we treat it that way."],[13.09,17.33,"Show us your platform, and let's put you in a car that matches your brand."]]]};
+const PXI=n=>'photos/lp/'+n+'.jpg?v=3';
+function pxHTML(){const x=PX[0];return `<section class="sec dark px12" id="explained"><div class="wrap wide">
+  <div class="px12-h rv"><div><span class="eb">Program guide</span><h2>Which program was <em>made for you?</em></h2></div>
+    <p>Tap a program and hear how it works in 20 seconds. Nobody else in Michigan puts all of these under one roof.</p></div>
+  <div class="px12-b rv">
+    <div class="px12-tabs" role="tablist">${PX.map((p,i)=>`<button type="button" role="tab" class="px12-t${i?'':' on'}" aria-selected="${i?'false':'true'}" data-i="${i}"><span class="px12-tn">${String(i+1).padStart(2,'0')}</span><span class="px12-tt"><b>${p.t}</b><small>${p.hook}</small></span></button>`).join('')}</div>
+    <div class="px12-s" id="pxS">
+      <div class="px12-m"><img class="on" id="pxA" src="${PXI(x.ph[0])}" alt="" loading="lazy"><img id="pxB" alt="" loading="lazy"><span class="px12-sh"></span>
+        <div class="px12-cap"><p id="pxCap"></p><div class="px12-ctl"><button type="button" class="px12-pl" id="pxPl" aria-label="Play 20-second overview"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><div class="px12-bar" id="pxBar"></div><span class="px12-lb" id="pxLb">Hear it in 20s</span></div></div></div>
+      <div class="px12-i" id="pxI"></div>
+    </div>
+  </div>
+</div></section>`}
+function pxInfo(p){return `<span class="px12-k">${p.t}</span><h3>${p.hook}</h3>
+  <div class="px12-who">${p.who.map(w=>`<span>${w}</span>`).join('')}</div>
+  <ol class="px12-how">${p.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+  <div class="px12-only"><b>Only at O Auto Brokers</b><span>${p.only}</span></div>
+  <div class="px12-cta"><a class="sq red" href="start/?p=${p.k}">See if I qualify ${ic('arrow')}</a><a class="px12-tx" href="${sms(PROGRAMS.find(q=>q.k===p.k)?.kw||'')}">or text us</a></div>`}
+function pxBind(){const S=document.getElementById('pxS');if(!S||S._b)return;S._b=1;let cur=0,a=null,raf=0,sw=false;
+  const I=S.querySelector('#pxI'),cap=S.querySelector('#pxCap'),bar=S.querySelector('#pxBar'),pl=S.querySelector('#pxPl'),lb=S.querySelector('#pxLb');
+  const P_IC='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',PA_IC='<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+  const img=n=>{const A=S.querySelector('#pxA'),B=S.querySelector('#pxB'),on=A.classList.contains('on')?A:B,off=on===A?B:A;if(on.dataset.n===n)return;off.onload=()=>{off.classList.add('on');on.classList.remove('on')};off.dataset.n=n;off.src=PXI(n);if(off.complete&&off.naturalWidth)off.onload()};
+  const stop=()=>{if(a){a.pause();a=null}cancelAnimationFrame(raf);S.classList.remove('playing');pl.innerHTML=P_IC;lb.textContent='Hear it in 20s';cap.textContent='';bar.innerHTML=''};
+  const show=i=>{stop();cur=i;sw=false;const p=PX[i];S.querySelector('#pxA').dataset.n||(S.querySelector('#pxA').dataset.n=PX[0].ph[0]);img(p.ph[0]);I.innerHTML=pxInfo(p);I.classList.remove('in');void I.offsetWidth;I.classList.add('in');
+    document.querySelectorAll('.px12-t').forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)})};
+  const tick=()=>{if(!a)return;const k=PX[cur].k,c=PX_CUES[k],t=a.currentTime;let ci=c[1].findIndex(x=>t<x[1]+.42);if(ci<0)ci=c[1].length-1;
+    if(cap.dataset.i!=ci){cap.dataset.i=ci;cap.innerHTML=c[1][ci][2].split(' ').map((w,j)=>`<span style="animation-delay:${j*.04}s">${w}</span>`).join(' ')}
+    [...bar.children].forEach((sp,j)=>{const x=c[1][j],f=t>=x[1]+.42?1:t<=x[0]?0:(t-x[0])/(x[1]+.42-x[0]);sp.firstChild.style.transform='scaleX('+Math.min(1,f)+')'});
+    lb.textContent=Math.max(0,Math.ceil(c[0]-t))+'s';
+    if(!sw&&t>c[0]*.5){sw=true;img(PX[cur].ph[1])}
+    raf=requestAnimationFrame(tick)};
+  const play=()=>{const k=PX[cur].k,c=PX_CUES[k];if(!c)return;a=new Audio('vsl/'+k+'.mp3?v=1');bar.innerHTML=c[1].map(x=>`<span style="flex:${(x[1]-x[0]+.42).toFixed(2)}"><i></i></span>`).join('');cap.dataset.i='';
+    a.onended=()=>{cancelAnimationFrame(raf);S.classList.remove('playing');pl.innerHTML=P_IC;lb.textContent='Replay';a=null};
+    a.play().catch(()=>{});S.classList.add('playing');pl.innerHTML=PA_IC;raf=requestAnimationFrame(tick);typeof track==='function'&&track('px_play',k)};
+  pl.onclick=()=>{if(a&&!a.paused){a.pause();pl.innerHTML=P_IC;cancelAnimationFrame(raf)}else if(a){a.play();pl.innerHTML=PA_IC;raf=requestAnimationFrame(tick)}else play()};
+  document.querySelectorAll('.px12-t').forEach(t=>t.onclick=()=>{show(+t.dataset.i);if(matchMedia('(max-width:760px)').matches)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
+  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&a){a.pause();pl.innerHTML=P_IC;cancelAnimationFrame(raf)}}),{threshold:0}).observe(S);
+  show(0)}
 
 function igHTML(){return `<section class="sec dark ig12" id="instagram"><div class="wrap wide">
   <div class="ig12-h"><div class="rv"><span class="eb">@oautobrokers</span><h2 class="ig12-m">If you can dream it,<br><em>you can drive it.</em></h2></div>
@@ -4390,12 +4455,23 @@ function igOpen(i){const L=IG_LIST();let k=Math.max(0,L.findIndex(r=>r.i===i));
   addEventListener('keydown',key);addEventListener('resize',fit);
   show();setTimeout(()=>document.documentElement.classList.add('iv-open'),360);setTimeout(()=>m.classList.add('on'),20)}
 
-function sellBind(){const f=document.getElementById('sellF');if(!f||f._b)return;f._b=1;
-  f.onsubmit=e=>{e.preventDefault();const d={car:$('#slCar').value.trim(),mi:$('#slMi').value.trim(),fin:$('#slFin').value,phone:$('#slPh').value.trim()};
-    if(!d.car||!d.phone){toast('Add your car and a phone number');return}
-    try{const L=JSON.parse(localStorage.getItem('oab_sell')||'[]');L.unshift(Object.assign({at:Date.now()},d));localStorage.setItem('oab_sell',JSON.stringify(L.slice(0,50)))}catch(_){}
-    f.classList.add('sent');f.innerHTML=`<div class="sl12-ok"><span>${ic('check')}</span><b>Thank you</b><p>We got your request. A real person will text ${esc(d.phone)} today to talk through your options.</p><button type="button" class="sq ol" id="slBack">${'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'} Go back</button></div>`;
-    document.getElementById('slBack').onclick=()=>{const sec=document.getElementById('sell');if(!sec)return;sec.outerHTML=sellHTML();const n=document.getElementById('sell');n.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));sellBind();scrollTo({top:n.getBoundingClientRect().top+scrollY-84,behavior:'smooth'})};
+function sellBind(){const T=document.getElementById('slTool'),f=document.getElementById('sellF');if(!T||!f||f._b)return;f._b=1;
+  const st={s:'behind',p:650,m:1},R=T.querySelector('#slPay'),O=T.querySelector('#slPayO'),L=T.querySelector('#slLateQ'),K=T.querySelector('#slRisk'),X=T.querySelector('#slOpts');
+  const fill=()=>{const pc=(st.p-150)/(1500-150)*100;R.style.setProperty('--p',pc+'%')};
+  const draw=(anim)=>{O.textContent='$'+st.p.toLocaleString();fill();L.classList.toggle('on',st.s==='behind');
+    const lv=st.m>=3?3:st.m;K.dataset.l=lv;K.querySelector('span').textContent=['','Repo risk: building. Act this month.','Repo risk: high. Call us this week.','Repo risk: urgent. Call us today.'][lv];
+    let rk=SL_RANK[st.s].slice();if(st.s==='behind'&&st.m>=3)rk=['sell','rent','trade'];
+    const fit=[96,84,71];
+    X.innerHTML=rk.map((k,i)=>{const o=SL_OPT[k];return `<div class="sl13-o${i?'':' top'}${anim?' in':''}" style="--d:${i*70}ms"><div class="sl13-ot"><b>${o.t}</b><em>${o.v(st.p)}</em></div><p>${o.d}</p><div class="sl13-fit"><i style="--w:${fit[i]}%"></i><span>${fit[i]}% fit</span></div></div>`}).join('')};
+  T.querySelectorAll('.sl13-chip').forEach(c=>c.onclick=()=>{T.querySelectorAll('.sl13-chip').forEach(x=>{x.classList.toggle('on',x===c);x.setAttribute('aria-checked',x===c)});st.s=c.dataset.s;draw(1)});
+  T.querySelectorAll('.sl13-seg button').forEach(c=>c.onclick=()=>{T.querySelectorAll('.sl13-seg button').forEach(x=>x.classList.toggle('on',x===c));st.m=+c.dataset.m;draw(1)});
+  let rt;R.oninput=()=>{st.p=+R.value;O.textContent='$'+st.p.toLocaleString();fill();clearTimeout(rt);rt=setTimeout(()=>draw(0),60)};
+  draw(0);
+  f.onsubmit=e=>{e.preventDefault();const ph=$('#slPh').value.trim();if(ph.replace(/\D/g,'').length<10){toast('Add a 10-digit phone number');$('#slPh').focus();return}
+    const d={situation:T.querySelector('.sl13-chip.on').textContent,payment:st.p,behind:st.s==='behind'?st.m:0,phone:ph,car:''};
+    try{const Ls=JSON.parse(localStorage.getItem('oab_sell')||'[]');Ls.unshift(Object.assign({at:Date.now()},d));localStorage.setItem('oab_sell',JSON.stringify(Ls.slice(0,50)))}catch(_){}
+    T.classList.add('sent');T.innerHTML=`<div class="sl13-ok"><span>${ic('check')}</span><b>You’re not stuck.</b><p>A real person will text ${esc(ph)} today with your options. Need it faster? Call ${BIZ.text}.</p><button type="button" class="sq ol" id="slBack">Start over</button></div>`;
+    document.getElementById('slBack').onclick=()=>{const sec=document.getElementById('sell');if(!sec)return;sec.outerHTML=sellHTML();const n=document.getElementById('sell');n.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));sellBind()};
     typeof oabNotify==='function'&&oabNotify('sell',d)}}
 
 /* hero: keep the branded photo (no rotation to stock shots) */
@@ -4456,6 +4532,8 @@ vHome=function(){let h=_vHome0();
   R(`<p style="color:var(--on-dark-2);margin-top:16px;max-width:46ch">A real person searches new and used cars, trucks, motorcycles and RVs for you, negotiates, and quotes insurance, so you never have to.</p>`,`<p style="color:var(--on-dark-2);margin-top:16px;max-width:46ch">A real person finds, negotiates and delivers your car.</p>`);
   R('<p>Unedited, from real customers. Credit rebuilds, first cars, business fleets and same-day deliveries.</p>','<p>Unedited, from real customers.</p>');
   R('<p>Apply to keys, handled by one person from start to finish.</p>','<p>One person, apply to keys.</p>');
+  /* program guide right after Programs */
+  h=h.replace('<section class="sec dark" id="services"',pxHTML()+'<section class="sec dark" id="services"');
   /* sell + Instagram before booking */
   h=h.replace('<section class="bk" id="book">',sellHTML()+'<section class="bk" id="book">');
   /* application CTAs in every section */
@@ -4509,7 +4587,7 @@ let fxAg='';
 function sDiv(){const m=document.querySelector('main');if(!m)return;const kids=[...m.children].filter(e=>e.matches('section,.brands'));let n=0;
   kids.forEach((s,i)=>{if(i<2||s.classList.contains('br2'))return;n++;let prev=s.previousElementSibling;if(prev&&prev.classList.contains('sdiv'))prev.remove();
     if(prev&&prev.classList.contains('sdiv3'))prev.remove();
-    const NM={programs:'Programs','business-anchor':'Personal + business','lease-deals':'Lease deals',credit:'Credit to Car',bring:'What to bring',about:'The O experience',services:'Concierge',sell:'Car payment help',instagram:'@oautobrokers',book:'Book a visit',reviews:'Reviews'};const name=NM[s.id]||(s.classList.contains('speed')?'White-glove':s.classList.contains('st3-sec')?'How it works':'');
+    const NM={programs:'Programs','business-anchor':'Personal + business','lease-deals':'Lease deals',credit:'Credit to Car',bring:'What to bring',about:'The O experience',services:'Concierge',sell:'Car payment help',explained:'Program guide',instagram:'@oautobrokers',book:'Book a visit',reviews:'Reviews'};const name=NM[s.id]||(s.classList.contains('speed')?'White-glove':s.classList.contains('st3-sec')?'How it works':'');
     const d=document.createElement('div');d.className='sdiv3';d.setAttribute('aria-hidden','true');
     d.innerHTML=`<div class="sd3-in"><span class="sd3-n">${String(n).padStart(2,'0')}</span><span class="sd3-t">${name}</span><span class="sd3-r">${MOTTO}</span></div>`;s.before(d)})}
 
@@ -4521,7 +4599,7 @@ function rvHint(){const r=document.querySelector('#reviews .rrow');if(!r||r._h)r
   r.addEventListener('scroll',()=>{const c=r.children[0];if(!c)return;const n=Math.round(r.scrollLeft/(c.offsetWidth+12))+1;const e=document.getElementById('rvN');if(e)e.textContent=Math.min(n,r.children.length)},{passive:true})}
 /* only animate marquees while they're on screen */
 function marqIO(){document.querySelectorAll('#reviews,#business-anchor,.brands').forEach(el=>{if(el._io)return;el._io=1;new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offv',!e.isIntersecting)),{rootMargin:'300px 0px'}).observe(el)})}
-new MutationObserver(()=>{igBind();sellBind();rvHint();marqIO()}).observe(document.getElementById('root'),{childList:true});
+new MutationObserver(()=>{igBind();sellBind();pxBind();rvHint();marqIO()}).observe(document.getElementById('root'),{childList:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('mnav');m&&m.classList.remove('open')}});
 new MutationObserver(()=>{const m=document.getElementById('mnav');document.documentElement.classList.toggle('mn-open',!!(m&&m.classList.contains('open')))}).observe(document.getElementById('root'),{subtree:true,attributes:true,attributeFilter:['class']});
 render();a12();igBind();sellBind();setTimeout(rvHint,300);marqIO();
@@ -5171,4 +5249,156 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 .nav-in{height:84px!important}
 @media (max-width:1100px){.nav .logo .lg{width:58px!important;height:58px!important}.nav-in{height:76px!important}}
 @media (max-width:560px){.nav .logo .lg{width:52px!important;height:52px!important}.nav-in{height:68px!important}}
+</style>
+<style>
+/* ===== Car payment help v13 (interactive) ===== */
+#root #sell .sl13{--c:#141416;--c2:#1B1B1E;--ln:#2A2A2E;--fg:#fff;--m:#A7A9AE;--m2:#76787D;--chip:#1E1E21;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,84px);align-items:center}
+#root #sell .sl13-l h2{font-family:var(--f-title);font-size:clamp(32px,3.8vw,54px);line-height:1.02;text-transform:uppercase;margin-top:12px;color:var(--fg)!important}
+#root #sell .sl13-l>p{color:var(--m)!important;margin-top:14px;font-size:16px;max-width:40ch;line-height:1.55}
+#root #sell .sl13-trust{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+#root #sell .sl13-trust span{display:flex;flex-direction:column;font-size:12.5px;color:var(--m)!important;letter-spacing:.02em}
+#root #sell .sl13-trust b{font-family:var(--f-title);font-size:22px;color:var(--fg)!important;text-transform:uppercase;line-height:1.1}
+#root #sell a.sl13-call{display:inline-block;margin-top:30px;color:var(--fg)!important;font-weight:700;border-bottom:1.5px solid var(--red);padding-bottom:2px}
+#root #sell .sl13-c{background:var(--c);border:1px solid var(--ln);border-radius:20px;padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:22px;box-shadow:0 40px 80px -50px rgba(0,0,0,.6)}
+#root #sell .sl13-k{display:block;font-family:var(--f-tech);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--m)!important;margin-bottom:11px}
+#root #sell .sl13-chips{display:flex;flex-wrap:wrap;gap:8px}
+#root #sell .sl13-chip{height:40px;padding:0 16px;border-radius:999px;background:var(--chip);border:1px solid var(--ln);color:var(--fg)!important;font-size:13.5px;font-weight:500;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .15s}
+#root #sell .sl13-chip:hover{border-color:var(--m2)}
+#root #sell .sl13-chip:active{transform:scale(.97)}
+#root #sell .sl13-chip.on{background:var(--red);border-color:var(--red);color:#fff!important}
+#root #sell .sl13-qh{display:flex;justify-content:space-between;align-items:baseline}
+#root #sell .sl13-qh .sl13-k{margin-bottom:0}
+#root #sell .sl13-pay{font-family:var(--f-title);font-size:30px;color:var(--fg)!important;font-variant-numeric:tabular-nums;line-height:1}
+#root #sell .sl13-rng{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin-top:14px;background:linear-gradient(90deg,var(--red) var(--p,37%),var(--ln) var(--p,37%))!important;border:0!important;padding:0!important;outline:none;cursor:pointer}
+#root #sell .sl13-rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 5px rgba(215,38,43,.25);transition:transform .15s}
+#root #sell .sl13-rng:active::-webkit-slider-thumb{transform:scale(1.12)}
+#root #sell .sl13-rng::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 5px rgba(215,38,43,.25)}
+#root #sell .sl13-late{display:grid;grid-template-rows:0fr;opacity:0;margin-top:-22px;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s,margin .45s}
+#root #sell .sl13-late>*{overflow:hidden;min-height:0}
+#root #sell .sl13-late{display:block;max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .35s,margin .5s}
+#root #sell .sl13-late.on{max-height:160px;opacity:1;margin-top:0}
+#root #sell .sl13-seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border:1px solid var(--ln);border-radius:12px;padding:4px;gap:4px}
+#root #sell .sl13-seg button{height:36px;border-radius:9px;background:transparent;border:0;color:var(--m)!important;font-size:13px;font-weight:600;cursor:pointer;transition:background .25s,color .25s}
+#root #sell .sl13-seg button.on{background:var(--fg);color:var(--c)!important}
+#root #sell .sl13-risk{display:flex;align-items:center;gap:12px;margin-top:12px}
+#root #sell .sl13-risk i{flex:0 0 90px;height:6px;border-radius:6px;background:var(--ln);overflow:hidden}
+#root #sell .sl13-risk i b{display:block;height:100%;width:33%;background:#E8A23A;border-radius:6px;transition:width .5s cubic-bezier(.2,.8,.2,1),background .4s}
+#root #sell .sl13-risk[data-l="2"] i b{width:66%;background:#E5602E}
+#root #sell .sl13-risk[data-l="3"] i b{width:100%;background:var(--red)}
+#root #sell .sl13-risk span{font-size:12.5px;color:var(--m)!important}
+#root #sell .sl13-opts{display:flex;flex-direction:column;gap:8px}
+#root #sell .sl13-o{background:var(--c2);border:1px solid var(--ln);border-radius:14px;padding:13px 16px;transition:border-color .3s}
+#root #sell .sl13-o.top{border-color:rgba(215,38,43,.55);background:linear-gradient(180deg,rgba(215,38,43,.09),rgba(215,38,43,.03)),var(--c2)}
+#root #sell .sl13-o.in{animation:slIn .5s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes slIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#root #sell .sl13-ot{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+#root #sell .sl13-ot b{font-size:15px;font-weight:700;color:var(--fg)!important}
+#root #sell .sl13-ot em{font-style:normal;font-size:13px;font-weight:700;color:var(--red)!important;white-space:nowrap;font-variant-numeric:tabular-nums}
+#root #sell .sl13-o p{font-size:13px;color:var(--m)!important;margin-top:3px;line-height:1.45}
+#root #sell .sl13-o:not(.top) p{display:none}
+#root #sell .sl13-fit{display:flex;align-items:center;gap:10px;margin-top:9px}
+#root #sell .sl13-fit i{flex:1;height:3px;border-radius:3px;background:var(--ln);position:relative;overflow:hidden}
+#root #sell .sl13-fit i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--fg);opacity:.85;border-radius:3px}
+#root #sell .sl13-o.top .sl13-fit i::after{background:var(--red);opacity:1}
+#root #sell .sl13-fit span{font-size:11px;color:var(--m2)!important;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+#root #sell .sl13-f{display:grid;grid-template-columns:1fr auto;gap:8px}
+#root #sell .sl13-f input{height:52px!important;border-radius:12px!important;background:var(--chip)!important;border:1px solid var(--ln)!important;color:var(--fg)!important;padding:0 16px!important;font:inherit;font-size:15px!important;outline:none;transition:border-color .25s;min-width:0}
+#root #sell .sl13-f input::placeholder{color:var(--m2)}
+#root #sell .sl13-f input:focus{border-color:var(--red)!important}
+#root #sell .sl13-f .sq{height:52px;border-radius:12px;padding:0 22px;white-space:nowrap;color:#fff!important}
+#root #sell .sl13-fine{display:block;margin-top:-10px;font-size:11.5px;color:var(--m2)!important;text-align:center}
+#root #sell .sl13-ok{text-align:center;padding:40px 10px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#root #sell .sl13-ok>span{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff}
+#root #sell .sl13-ok>span svg{width:22px;height:22px}
+#root #sell .sl13-ok b{font-family:var(--f-title);font-size:26px;text-transform:uppercase;color:var(--fg)!important}
+#root #sell .sl13-ok p{color:var(--m)!important;max-width:36ch}
+#root #sell .sl13-ok .sq{color:var(--fg)!important;margin-top:6px}
+@media (max-width:980px){#root #sell .sl13{grid-template-columns:1fr}}
+@media (max-width:760px){
+ #root #sell .sl13{--c:#fff;--c2:#FAFAF8;--ln:#E6E6E3;--fg:#111;--m:#5B5B5B;--m2:#8A8A8A;--chip:#F4F4F1;gap:26px}
+ #root #sell .sl13-l{text-align:center;display:flex;flex-direction:column;align-items:center}
+ #root #sell .sl13-trust{justify-content:center;gap:22px;margin-top:20px}
+ #root #sell .sl13-trust b{font-size:19px}
+ #root #sell .sl13-c{border-radius:18px;padding:20px 16px;gap:20px;box-shadow:0 20px 40px -30px rgba(0,0,0,.25)}
+ #root #sell .sl13-chip{height:38px;padding:0 14px;font-size:13px}
+ #root #sell .sl13-f{grid-template-columns:1fr}
+ #root #sell .sl13-ok .sq{color:#111!important}
+ #root #sell .sl13-l a.sl13-call{margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){#root #sell .sl13-o.in{animation:none}}
+
+/* ===== Program guide (explainer) ===== */
+#root main>section.px12{background:#060606!important;color:#fff}
+.px12-h{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
+.px12-h h2{font-family:var(--f-title);font-size:clamp(32px,4vw,58px);line-height:1;text-transform:uppercase;color:#fff;margin-top:12px}
+.px12-h h2 em{font-style:normal;color:var(--red)}
+.px12-h p{color:var(--on-dark-2);max-width:42ch;font-size:15.5px;line-height:1.55}
+.px12-b{display:grid;grid-template-columns:300px 1fr;gap:20px}
+.px12-tabs{display:flex;flex-direction:column;gap:6px}
+.px12-t{display:flex;gap:14px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;background:transparent;border:1px solid transparent;color:#fff;cursor:pointer;transition:background .3s,border-color .3s}
+.px12-t:hover{background:#111113}
+.px12-t.on{background:#141416;border-color:#2A2A2E}
+.px12-tn{font-family:var(--f-tech);font-size:11px;letter-spacing:.1em;color:var(--on-dark-3);width:20px;flex:none;transition:color .3s}
+.px12-t.on .px12-tn{color:var(--red)}
+.px12-tt{display:flex;flex-direction:column;min-width:0}
+.px12-tt b{font-size:15px;font-weight:700}
+.px12-tt small{font-size:12.5px;color:var(--on-dark-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.px12-t.on small{color:var(--on-dark-2)}
+.px12-s{display:grid;grid-template-columns:1.15fr 1fr;background:#111113;border:1px solid #222225;border-radius:22px;overflow:hidden;min-height:520px}
+.px12-m{position:relative;overflow:hidden;background:#0b0b0c}
+.px12-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 8s ease-out}
+.px12-m img.on{opacity:1;transform:scale(1)}
+.px12-s.playing .px12-m img.on{transform:scale(1.08)}
+.px12-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.px12-cap{position:absolute;left:0;right:0;bottom:0;padding:24px}
+.px12-cap p{min-height:2.9em;font-size:clamp(16px,1.4vw,19px);line-height:1.45;font-weight:500;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5);margin-bottom:14px}
+.px12-cap p span{display:inline-block;opacity:0;transform:translateY(7px);filter:blur(3px);animation:pxw .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pxw{to{opacity:1;transform:none;filter:none}}
+.px12-ctl{display:flex;align-items:center;gap:12px}
+.px12-pl{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:#111;border:0;display:grid;place-items:center;cursor:pointer;transition:transform .2s}
+.px12-pl:active{transform:scale(.94)}
+.px12-pl svg{width:18px;height:18px}
+.px12-s:not(.playing) .px12-pl{animation:pxp 2.2s ease-in-out infinite}
+@keyframes pxp{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 11px rgba(255,255,255,0)}}
+.px12-bar{flex:1;display:flex;gap:4px}
+.px12-bar span{height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.px12-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.px12-lb{font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.px12-s.playing .px12-lb{min-width:24px;text-align:right;color:rgba(255,255,255,.8)}
+.px12-i{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column}
+.px12-i.in>*{animation:pxIn .55s cubic-bezier(.2,.8,.2,1) both}
+.px12-i.in>*:nth-child(2){animation-delay:.04s}.px12-i.in>*:nth-child(3){animation-delay:.08s}.px12-i.in>*:nth-child(4){animation-delay:.12s}.px12-i.in>*:nth-child(5){animation-delay:.16s}.px12-i.in>*:nth-child(6){animation-delay:.2s}
+@keyframes pxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.px12-k{font-family:var(--f-tech);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.px12-i h3{font-family:var(--f-title);font-size:clamp(24px,2.2vw,32px);line-height:1.05;text-transform:uppercase;color:#fff;margin-top:10px}
+.px12-who{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.px12-who span{font-size:12.5px;padding:6px 12px;border-radius:999px;background:#1B1B1E;border:1px solid #2A2A2E;color:#E6E6E6}
+.px12-how{list-style:none;padding:0;margin:22px 0 0;counter-reset:h;display:flex;flex-direction:column;gap:12px}
+.px12-how li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:#E6E6E6;line-height:1.45}
+.px12-how li::before{content:counter(h);flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #3A3A3F;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff}
+.px12-only{margin-top:22px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(215,38,43,.14),rgba(215,38,43,.04));border:1px solid rgba(215,38,43,.35);display:flex;flex-direction:column;gap:3px}
+.px12-only b{font-size:11px;font-family:var(--f-tech);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.px12-only span{font-size:13.5px;color:#D9D9D9;line-height:1.45}
+.px12-cta{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.px12-cta .sq{height:50px}
+.px12-tx{font-size:13.5px;color:#fff;border-bottom:1px solid var(--red);padding-bottom:1px}
+@media (max-width:1180px){.px12-b{grid-template-columns:1fr}.px12-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;scroll-snap-type:x mandatory}.px12-tabs::-webkit-scrollbar{display:none}.px12-t{flex:none;scroll-snap-align:start;padding:10px 14px}.px12-tt small{display:none}}
+@media (max-width:760px){
+ .px12-h{flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:24px}
+ .px12-h h2{font-size:30px}
+ .px12-h p{font-size:14px}
+ .px12-tabs{margin:0 -16px;padding:0 16px 4px;gap:6px}
+ .px12-t{border:1px solid #222225;border-radius:999px;padding:8px 14px;gap:8px}
+ .px12-tt b{font-size:13.5px;white-space:nowrap}
+ .px12-s{grid-template-columns:1fr;min-height:0;border-radius:18px}
+ .px12-m{aspect-ratio:4/3.4}
+ .px12-cap{padding:16px}
+ .px12-cap p{font-size:15px;min-height:2.9em;margin-bottom:10px}
+ .px12-i{padding:20px 18px 22px}
+ .px12-cta .sq{width:100%}
+ .px12-cta{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.px12-m img{transition:opacity .4s}.px12-i.in>*,.px12-cap p span{animation:none;opacity:1;transform:none;filter:none}}
+.px12-h p{max-width:430px!important;flex:none}
+@media (max-width:760px){#root #sell .sl13-rng::-webkit-slider-thumb{box-shadow:0 1px 6px rgba(0,0,0,.25),0 0 0 5px rgba(215,38,43,.3);border:2px solid var(--red)}}
 </style>
