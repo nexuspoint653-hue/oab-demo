@@ -317,6 +317,46 @@ body{min-height:0}
 @keyframes segpop{0%{transform:scaleY(1)}40%{transform:scaleY(1.7)}100%{transform:scaleY(1)}}
 @media (max-width:420px){.segs{gap:4px}}
 @media (prefers-reduced-motion:reduce){.segs>span.cur::after{animation:none}.segs>span>i{transition:none}}
+
+/* ===== program VSL ===== */
+.vsl{margin-top:16px;max-width:520px}
+.vsl-line{min-height:3.2em;font-size:clamp(17px,1.5vw,21px);line-height:1.45;font-weight:500;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.vsl-line span{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(3px);animation:vw .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes vw{to{opacity:1;transform:none;filter:none}}
+.vsl-row{display:flex;align-items:center;gap:12px;margin-top:14px}
+.vsl-b{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .25s,transform .2s}
+.vsl-b:hover{background:rgba(255,255,255,.26)}.vsl-b:active{transform:scale(.94)}
+.vsl-b svg{width:17px;height:17px}
+.vsl-pl{width:46px;height:46px;background:#fff;color:#111;border-color:#fff}.vsl-pl:hover{background:#f1f1f1}
+.vsl-pl svg{width:18px;height:18px}
+.vsl:not(.is-playing):not(.is-ended) .vsl-pl{animation:vpulse 2s ease-in-out infinite}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.vsl-bar{flex:1;display:flex;gap:4px;min-width:60px}
+.vsl-bar span{height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.vsl-bar i{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.vsl-t{flex:none;font-size:12px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
+.app.vsl-on .vis-copy p#visP,.app.vsl-on .proof{display:none!important}
+.vis-img.kb{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.vis-img.on.kb{transform:scale(1)}
+@media (max-width:960px){
+ .vsl{margin-top:8px}
+ .vsl-line{min-height:0;font-size:14.5px;line-height:1.4}
+ .vsl-row{margin-top:8px;gap:8px}
+ .vsl-b{width:34px;height:34px}.vsl-pl{width:38px;height:38px}
+ .vsl-t{display:none}
+ .app.started.vsl-on .vis-copy{display:block!important}
+}
+@media (max-height:620px){.vsl-line{display:none}}
+@media (prefers-reduced-motion:reduce){.vis-img.kb{animation:none}.vsl-line span{animation:none;opacity:1;transform:none;filter:none}}
+/* bigger logo */
+.brand img{width:58px!important;height:58px!important}
+.brand{gap:14px!important;font-size:16px!important}
+@media (max-width:960px){.brand img{width:46px!important;height:46px!important}}
+/* "None of these" tile: soft hover shadow, never clipped */
+.stage{padding-bottom:22px!important;margin-bottom:-18px!important}
+.tile.plain:hover{transform:translateY(-2px)!important;box-shadow:0 18px 34px -22px rgba(0,0,0,.28)!important}
+@media (max-width:960px) and (min-height:640px){.app.started .vis-copy p.vsl-line{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;min-height:2.8em;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -331,6 +371,7 @@ body{min-height:0}
    <div class="vis-copy">
     <span class="eb" id="visEb">Get pre-qualified · 2 minutes</span>
     <h1 id="visH">If you can dream it, <em>you can drive it.</em></h1>
+    <div class="vsl" id="vsl" hidden><p class="vsl-line" id="vslLine" aria-live="polite"></p><div class="vsl-row"><button type="button" class="vsl-b vsl-pl" id="vslPlay" aria-label="Play"></button><div class="vsl-bar" id="vslBar"></div><span class="vsl-t" id="vslTime">0:00</span><button type="button" class="vsl-b" id="vslMute" aria-label="Mute"></button></div></div>
     <p id="visP">The dealership said no? We say yes. Bad credit, repo, bankruptcy or no credit at all. Answer a few quick questions and see what you qualify for.</p>
     <div class="proof">
      <div><span class="stars">★★★★★</span><b>4.9</b> · 59 Google reviews</div>
@@ -398,6 +439,7 @@ function paint(){
  $('#pct').textContent='Step '+(st.i+1)+' of '+n;
  $('#back').hidden=st.i===0;
  document.getElementById('app').classList.toggle('started',st.i>0);
+ if(st.i===0)VSL.stop();
  let h='';
  if(s.id==='prog'){
   h=`<div class="q-k">Step 1 · Your program</div><h2 class="q-h">What brings you in today?</h2><p class="q-p">Pick the one that fits you best. We’ll tailor everything to it.</p>
@@ -432,8 +474,33 @@ function paint(){
 }
 function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function next(){const n=steps().length;if(st.i<n-1){st.i++;st.dir=1;save();paint();track('step',st.i)}}
+
+/* ===== program VSL: narrated audio-visual on the left panel ===== */
+const LP={c2c:['lp-c2c','lp-c2c-w'],mom:['lp-mom','lp-hero'],truck:['lp-truck','lp-truck-w'],credit:['lp-credit','lp-c2c-w'],vet:['lp-vet','lp-vet2'],nurse:['lp-nurse','lp-nurse'],inf:['lp-inf','lp-inf-w']};
+const VC={"c2c":[23.59,[[0.35,3.38,"This is Credit to Car, from O Auto Brokers."],[3.8,8.54,"Start with fifteen hundred down, and drive away in a reliable car now."],[8.96,14.5,"Every on-time payment builds your credit, so your next car is the one you actually want."],[14.92,18.78,"No dealership runaround. One concierge, start to finish."],[19.2,23.17,"Answer a few questions, and we'll show you what you qualify for."]]],"mom":[21.88,[[0.35,2.48,"Single moms, this one is for you."],[2.9,7.36,"School drop-offs, work, groceries. You need a car you can count on."],[7.78,15.12,"We match safe, reliable family cars with payments that fit a one-income home, and credit help comes built in."],[15.54,17.91,"You hold it down. We'll get you rolling."],[18.33,21.46,"Answer a few quick questions to see your options."]]],"truck":[19.93,[[0.35,2.91,"Truck drivers, you keep this country moving."],[3.33,10.28,"W-2, 1099, or owner-operator. Every kind of road income counts with us."],[10.7,15.82,"We work with lenders who understand how you get paid, even if you're just starting out."],[16.24,19.51,"Tell us how you get paid, and we'll find the right fit."]]],"credit":[21.44,[[0.35,3.29,"Repo? Bankruptcy? Collections? You're still a yes."],[3.71,7.98,"Low scores, no credit, or a rough past. That's every day for us."],[8.4,13.61,"We know which lenders say yes, and most answers come back within twenty-four hours."],[14.03,18.38,"Get transportation today, and rebuild toward the car you really want."],[18.8,21.02,"Let's start with what's on your report."]]],"vet":[21.34,[[0.35,4.4,"To every veteran and military family, thank you for your service."],[4.82,11.1,"Our Veterans Program gives you priority scheduling, and lenders who understand military pay."],[11.52,16.59,"Active duty, reserve, guard, or military spouse. Your service counts here."],[17.01,20.92,"Let us take care of the car, so you can take care of what matters."]]],"nurse":[20.61,[[0.35,4.06,"Nurses, you take care of everyone. Let us take care of you."],[4.48,11.52,"RN, LPN, CNA, or travel nurse. Your income counts, even with night and weekend shifts."],[11.94,17.15,"We build approvals around your schedule, and get you into a car that starts every time."],[17.57,20.19,"Tell us your role, and we'll match you in minutes."]]],"inf":[17.75,[[0.35,2.76,"Creators, drive something worth posting."],[3.18,9.05,"Our Influencers Package pairs creator-friendly financing with real content partnerships."],[9.47,12.67,"Your audience is your business, and we treat it that way."],[13.09,17.33,"Show us your platform, and let's put you in a car that matches your brand."]]]};
+const VSL=(()=>{const box=$('#vsl'),line=$('#vslLine'),bar=$('#vslBar'),pl=$('#vslPlay'),mu=$('#vslMute'),tm=$('#vslTime');let a=null,k=null,raf=0,ci=-1,swapped=false;
+ const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',replay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg>',on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>'};
+ const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ function segs(){const d=VC[k][0];bar.innerHTML=VC[k][1].map(c=>`<span style="flex:${(c[1]-c[0]+.42).toFixed(2)}"><i></i></span>`).join('')}
+ function say(i){if(i===ci)return;ci=i;const c=VC[k][1][i];if(!c){line.innerHTML='';return}line.innerHTML=c[2].split(' ').map((w,j)=>`<span style="animation-delay:${(j*.045).toFixed(3)}s">${w}</span>`).join(' ')}
+ function tick(){if(!a)return;const t=a.currentTime,cs=VC[k][1];let i=cs.findIndex(c=>t<c[1]+.42);if(i<0)i=cs.length-1;say(i);
+  [...bar.children].forEach((sp,j)=>{const c=cs[j],f=t>=c[1]+.42?1:t<=c[0]?0:(t-c[0])/(c[1]+.42-c[0]);sp.firstChild.style.transform='scaleX('+Math.min(1,f)+')'});
+  tm.textContent=fmt(t)+' / '+fmt(VC[k][0]);
+  if(!swapped&&t>VC[k][0]*.5&&LP[k][1]!==LP[k][0]){swapped=true;swapImg(LP[k][1])}
+  raf=requestAnimationFrame(tick)}
+ function swapImg(n){const A=$('#visA'),B=$('#visB');const on=A.classList.contains('on')?A:B,off=on===A?B:A;off.style.backgroundImage=`url("${PH(n)}")`;off.dataset.ph=n;off.classList.remove('kb');void off.offsetWidth;off.classList.add('kb');off.classList.add('on');on.classList.remove('on')}
+ function ui(){const p=a&&!a.paused&&!a.ended;pl.innerHTML=a&&a.ended?IC.replay:p?IC.pause:IC.play;pl.setAttribute('aria-label',a&&a.ended?'Replay':p?'Pause':'Play');mu.innerHTML=a&&a.muted?IC.off:IC.on;box.classList.toggle('is-playing',p);box.classList.toggle('is-ended',!!(a&&a.ended))}
+ function load(key){if(!VC[key])return false;if(k!==key){stop();k=key;a=new Audio('../vsl/'+key+'.mp3?v=1');a.preload='auto';a.addEventListener('play',ui);a.addEventListener('pause',ui);a.addEventListener('ended',()=>{ui();say(VC[k][1].length-1)});segs();ci=-1;swapped=false;say(0)}box.hidden=false;document.getElementById('app').classList.add('vsl-on');return true}
+ function start(key){if(!load(key))return;a.currentTime=0;swapped=false;const im=document.querySelector('.vis-img.on');im&&(im.classList.remove('kb'),void im.offsetWidth,im.classList.add('kb'));const pr=a.play();pr&&pr.catch(()=>{});cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);ui();track('vsl',key)}
+ function ready(key){if(!load(key))return;ui();tick();cancelAnimationFrame(raf)}
+ function stop(){if(a){a.pause()}cancelAnimationFrame(raf);box.hidden=true;document.getElementById('app').classList.remove('vsl-on');document.querySelectorAll('.vis-img.kb').forEach(e=>e.classList.remove('kb'))}
+ pl.onclick=()=>{if(!a)return;if(a.ended){start(k);return}if(a.paused){a.play();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else a.pause();ui()};
+ mu.onclick=()=>{if(!a)return;a.muted=!a.muted;ui()};
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&a&&!a.paused)a.pause()});
+ return {start,ready,stop,get key(){return k}}})();
+
 function bind(s){
- if(s.id==='prog'){document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const p=PROGS.find(x=>x.k===t.dataset.p);st.prog=p;st.a.program=p.t;t.classList.add('sel');setVis(p.ph,p.t,p.h,p.p);setTimeout(next,220)})}
+ if(s.id==='prog'){document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const p=PROGS.find(x=>x.k===t.dataset.p);st.prog=p;st.a.program=p.t;t.classList.add('sel');setVis(LP[p.k]?LP[p.k][0]:p.ph,p.t,p.h,p.p);if(VC[p.k])VSL.start(p.k);else VSL.stop();setTimeout(next,220)})}
  else if(s.id==='car'){
   document.querySelectorAll('.ct').forEach(b=>b.onclick=()=>{st.a.vehicle=b.dataset.v;document.querySelectorAll('.ct').forEach(x=>x.classList.toggle('sel',x===b));$('#next').disabled=false});
   const r=$('#bud');const upd=()=>{const v=+r.value;st.a.budget=v;$('#bv').innerHTML='$'+v+(v>=900?'+':'')+'<small> /mo</small>';r.style.setProperty('--p',((v-150)/750*100)+'%')};r.oninput=upd;upd();
@@ -472,6 +539,7 @@ function done(){
   <a class="sec" href="tel:+12488648387">Or call (248) 864-8387</a>
   <div class="next"><div><em>1</em>We review your answers today</div><div><em>2</em>You get your options by text</div><div><em>3</em>Pick your car, sign, drive</div></div>
   <a class="sec" href="../#inventory" style="margin-top:14px">Browse cars while you wait</a></div>`;
+ VSL.stop();
  setVis(st.prog?st.prog.ph:'rp-c2c','You’re pre-qualifying',`Done, ${name}. <em>Let’s get you driving.</em>`,'A real person is reviewing your answers right now.');
 }
 $('#back').onclick=()=>{if(st.i>0){st.i--;st.dir=-1;save();paint()}};
@@ -479,10 +547,11 @@ $('#back').onclick=()=>{if(st.i>0){st.i--;st.dir=-1;save();paint()}};
 /* start: deep link ?p=, or resume a recent draft */
 const pk=params.get('p');let p0=PROGS.find(x=>x.k===pk);
 try{const d=JSON.parse(localStorage.getItem('oab_form_draft')||'null');if(!p0&&d&&Date.now()-d.t<3*864e5&&d.i>0){st.a=d.a||{};st.prog=PROGS.find(x=>x.k===d.k)||null;st.i=Math.min(d.i,steps().length-1)}}catch(e){}
-const v0=st.prog||p0||PROGS[0];$('#visA').style.backgroundImage=`url("${PH(v0.ph)}")`;$('#visA').dataset.ph=v0.ph;
+const v0=st.prog||p0||PROGS[0];const v0i=(st.prog||p0)&&LP[v0.k]?LP[v0.k][0]:v0.ph;$('#visA').style.backgroundImage=`url("${PH(v0i)}")`;$('#visA').dataset.ph=v0i;
 if(p0){st.prog=p0;st.a.program=p0.t;st.i=1;$('#visEb').textContent=p0.t;$('#visH').innerHTML=p0.h;$('#visP').textContent=p0.p}
 else if(st.prog){$('#visEb').textContent=st.prog.t;$('#visH').innerHTML=st.prog.h;$('#visP').textContent=st.prog.p}
 paint();track('view',pk||'');
+if((p0||st.prog)&&st.i>0&&VC[(p0||st.prog).k])VSL.ready((p0||st.prog).k);
 })();
 </script>
 </body>
