@@ -4426,11 +4426,11 @@ function igBind(){const row=document.getElementById('igRow');if(!row||row._b)ret
   row.querySelectorAll('.ig12-c').forEach(c=>c.onclick=()=>{
     if(c.classList.contains('soon')){smsOpen('HERO','Heroes Program');return}
     if(!c.dataset.id){window.open('https://instagram.com/oautobrokers','_blank','noopener');return}
-    igOpen(+c.dataset.i)})}
+    {const r=IG_REELS[+c.dataset.i];if(!r.v){window.open(r.url,'_blank','noopener');return}}igOpen(+c.dataset.i)})}
 
 /* premium video player: dark lightbox, Instagram's frame cropped to just the video, branded side panel */
-const IG_LIST=()=>IG_REELS.map((r,i)=>Object.assign({i},r,igId(r.url)||{})).filter(r=>r.id);
-function igOpen(i){const L=IG_LIST();let k=Math.max(0,L.findIndex(r=>r.i===i));
+const IG_LIST=()=>IG_REELS.map((r,i)=>Object.assign({i},r,igId(r.url)||{})).filter(r=>r.id&&r.v);
+function igOpen(i){const L=IG_LIST();if(!L.length)return;let k=Math.max(0,L.findIndex(r=>r.i===i));
   document.getElementById('igM')?.remove();
   document.body.insertAdjacentHTML('beforeend',`<div class="iv12" id="igM" role="dialog" aria-modal="true" aria-label="Video"><div class="iv12-bg" data-x></div>
     <div class="iv12-in"><div class="iv12-v" id="ivV"></div><aside class="iv12-p" id="ivP"></aside></div>
