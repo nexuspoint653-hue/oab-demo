@@ -5239,10 +5239,10 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 </script>
 <style>
 /* hero photo: client celebrating (enhanced, left fade baked into the image) */
-#root .bxh .ph{top:40px!important;right:0!important;left:auto!important;width:auto!important;height:min(700px,calc(100vh - 150px))!important;aspect-ratio:2200/1631!important;max-width:72%!important;overflow:visible!important}
+#root .bxh .ph{top:92px!important;right:0!important;left:auto!important;width:auto!important;height:clamp(520px,calc(100vh - 140px),720px)!important;aspect-ratio:2200/1631!important;max-width:72%!important;overflow:visible!important}
 #root .bxh .ph img{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover!important;object-position:50% 0!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;filter:none!important;opacity:1;animation:heroIn 1.8s cubic-bezier(.16,.8,.2,1) .1s both!important}
 #root .bxh .ph::before{content:"";position:absolute;inset:0 auto 0 -2px;width:6%;background:linear-gradient(90deg,#050505,transparent);z-index:1;pointer-events:none}
-#root .bxh .ph::after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.55) 9%,transparent 22%)!important;z-index:1;pointer-events:none}
+#root .bxh .ph::after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(180deg,#050505 0%,rgba(5,5,5,.5) 5%,transparent 13%)!important;z-index:1;pointer-events:none}
 @keyframes heroIn{0%{opacity:0;transform:scale(1.04)}100%{opacity:1;transform:none}}
 #root .bxh .badge-o{display:none!important}
 #root .bxh h1,#root .bxh h1+p{text-shadow:0 2px 24px rgba(0,0,0,.55)}
