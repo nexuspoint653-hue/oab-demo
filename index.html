@@ -4333,8 +4333,13 @@ function sellHTML(){const sit=[['behind','Behind on payments'],['high','Payment�
 return `<section class="sec white sl12" id="sell"><div class="wrap wide sl13">
   <div class="sl13-l rv"><span class="eb">Car payment help</span><h2>Can’t afford your car anymore?</h2>
     <p>Two taps and a slider. See your way out right now, then a real person helps you take it.</p>
-    <div class="sl13-trust"><span><b>Same day</b>call back</span><span><b>Any</b>make or model</span><span><b>No</b>judgment</span></div>
-    <a class="sl13-call" href="tel:${BIZ.textTel}">Rather talk? Call ${BIZ.text}</a></div>
+    <ol class="sl13-tl">
+      <li><span class="sl13-when">Now · 2 min</span><b>Tell us what’s going on</b><p>Right here. No credit pull, no judgment.</p></li>
+      <li><span class="sl13-when">Today</span><b>A real person calls with real numbers</b><p>Your payoff, your equity and every way out, explained plainly.</p></li>
+      <li><span class="sl13-when">This week</span><b>Hand off the keys, or drive something you can afford</b><p>We handle the lender, the title and the paperwork.</p></li>
+    </ol>
+    <div class="sl13-help"><span>Loan payoff</span><span>Lease exit</span><span>Title &amp; paperwork</span><span>Trade-in value</span></div>
+    <div class="sl13-cc"><img src="brand/oab-logo-160.png" alt="" width="44" height="44"><div><b>Talk to O’s team</b><small>Mon–Thu 11–6 · Fri 11–5</small></div><a href="tel:${BIZ.textTel}">${BIZ.text}</a></div></div>
   <div class="sl13-c rv" id="slTool">
     <div class="sl13-q"><span class="sl13-k">01 · What’s going on?</span>
       <div class="sl13-chips" role="radiogroup">${sit.map((x,i)=>`<button type="button" role="radio" aria-checked="${i?'false':'true'}" class="sl13-chip${i?'':' on'}" data-s="${x[0]}">${x[1]}</button>`).join('')}</div></div>
@@ -4535,7 +4540,7 @@ vHome=function(){let h=_vHome0();
   /* program guide right after Programs */
   h=h.replace('<section class="sec dark" id="services"',pxHTML()+'<section class="sec dark" id="services"');
   /* sell + Instagram before booking */
-  h=h.replace('<section class="bk" id="book">',sellHTML()+'<section class="bk" id="book">');
+  /* car payment help section removed (Adam, 12/10) */
   /* application CTAs in every section */
   {const cta=(t,s2)=>`<div class="cta12 rv"><a class="sq red" href="#apply">${t} ${ic('arrow')}</a><span class="cta12-t">${s2||`Takes 5 minutes · no credit pull to start · or text <a href="${sms()}">${BIZ.text}</a>`}</span></div>`;
    const put=(startRe,html)=>{const m=h.match(startRe);if(!m)return;const i=m.index,j=h.indexOf('</section>',i);if(j<0)return;const k=h.lastIndexOf('</div>',j);h=h.slice(0,k)+html+h.slice(k)};
@@ -5234,7 +5239,7 @@ const root=document.getElementById('root');if(root)new MutationObserver(()=>setT
 (function(){function fix(){const m=document.querySelector('#root main');if(!m)return;let n=0;
  m.querySelectorAll(':scope>.sdiv3').forEach(d=>{if(getComputedStyle(d).display==='none'&&d.nextElementSibling&&getComputedStyle(d.nextElementSibling).display==='none')return;const e=d.querySelector('.sd3-n');if(e){n++;e.textContent=String(n).padStart(2,'0')}});
  document.querySelectorAll('a[href="#credit"]').forEach(a=>a.setAttribute('href','#programs'));
- document.querySelectorAll('a[href="#about"]').forEach(a=>a.setAttribute('href','#services'));}
+ document.querySelectorAll('a[href="#about"]').forEach(a=>a.setAttribute('href','#services'));document.querySelectorAll('a[href="#sell"]').forEach(a=>a.setAttribute('href','start/'));}
 const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout(fix,120)).observe(r,{childList:true});setTimeout(fix,300);addEventListener('load',fix)})();
 </script>
 <style>
@@ -5410,4 +5415,61 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 @media (prefers-reduced-motion:reduce){.px12-m img{transition:opacity .4s}.px12-i.in>*,.px12-cap p span{animation:none;opacity:1;transform:none;filter:none}}
 .px12-h p{max-width:430px!important;flex:0 1 430px;white-space:normal!important}
 @media (max-width:760px){#root #sell .sl13-rng::-webkit-slider-thumb{box-shadow:0 1px 6px rgba(0,0,0,.25),0 0 0 5px rgba(215,38,43,.3);border:2px solid var(--red)}}
+</style>
+<style>
+/* car payment help: left column v2 (timeline + contact card) */
+#root #sell .sl13-tl{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-direction:column;gap:0;max-width:440px}
+#root #sell .sl13-tl li{position:relative;padding:0 0 22px 30px}
+#root #sell .sl13-tl li::before{content:"";position:absolute;left:5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(215,38,43,.18)}
+#root #sell .sl13-tl li:not(:last-child)::after{content:"";position:absolute;left:10px;top:22px;bottom:2px;width:1px;background:linear-gradient(180deg,rgba(215,38,43,.6),var(--ln))}
+#root #sell .sl13-tl li:nth-child(2)::before{background:var(--fg);box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+#root #sell .sl13-tl li:nth-child(3)::before{background:transparent;border:1.5px solid var(--fg);box-shadow:none}
+#root #sell .sl13-when{display:block;font-family:var(--f-tech);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)!important}
+#root #sell .sl13-tl b{display:block;margin-top:4px;font-size:16px;font-weight:700;color:var(--fg)!important;line-height:1.3}
+#root #sell .sl13-tl p{margin-top:3px;font-size:14px;color:var(--m)!important;line-height:1.5}
+#root #sell .sl13-help{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;max-width:440px}
+#root #sell .sl13-help span{font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);color:var(--fg)!important;background:var(--chip)}
+#root #sell .sl13-cc{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:440px;padding:12px 14px 12px 12px;border-radius:16px;background:var(--c);border:1px solid var(--ln)}
+#root #sell .sl13-cc img{width:44px;height:44px;border-radius:50%;flex:none}
+#root #sell .sl13-cc div{flex:1;min-width:0;display:flex;flex-direction:column}
+#root #sell .sl13-cc b{font-size:14.5px;color:var(--fg)!important}
+#root #sell .sl13-cc small{font-size:12px;color:var(--m)!important;margin-top:1px}
+#root #sell .sl13-cc a{flex:none;height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:10px;background:var(--red);color:#fff!important;font-weight:700;font-size:13.5px;white-space:nowrap;transition:filter .2s}
+#root #sell .sl13-cc a:hover{filter:brightness(1.08)}
+@media (max-width:760px){
+ #root #sell .sl13-tl{text-align:left;margin-top:22px}
+ #root #sell .sl13-help{justify-content:center}
+ #root #sell .sl13-cc{width:100%;text-align:left}
+ #root #sell .sl13-cc a{padding:0 12px;font-size:12.5px}
+}
+</style>
+<style>
+/* book a visit: compact, fits one screen on desktop (Adam 12/10) */
+@media (min-width:901px){
+ #root section#book{padding-top:clamp(36px,5vh,56px)!important;padding-bottom:clamp(32px,4.5vh,48px)!important}
+ #book .bk-hd .mr{font-size:clamp(28px,2.5vw,38px)!important;margin-top:8px!important}
+ #book .bk-hd .mr-p{margin-top:6px!important;font-size:15px!important}
+ #book .bk-form{margin-top:18px!important;gap:12px!important}
+ #book .bk-who{gap:12px!important}
+ #book .bk-who label{gap:6px!important;font-size:12.5px!important}
+ #book .bk-who input{height:46px!important;font-size:15px!important;border-radius:11px!important}
+ #book .bk-card{padding:18px 20px!important;border-radius:18px!important}
+ #book .bk-ct{margin-bottom:12px!important}
+ #book .bk-ct b{font-size:17px!important}
+ #book .bk-grid{gap:14px!important}
+ #book .bk-cal{padding:14px 16px!important}
+ #book .bk-cal>span,#book .bk-times>span,#book .bk-cal .eb,#book .bk-times .eb{margin-bottom:6px!important}
+ #book .bk-mh{margin-bottom:6px!important}
+ #book .bk-mh button{width:34px!important;height:34px!important}
+ #book .bk-mh b{font-size:16px!important}
+ #book .bk-days{gap:3px!important}
+ #book .bk-days button{aspect-ratio:auto!important;height:clamp(30px,4.2vh,40px)!important;font-size:14.5px!important;border-radius:9px!important}
+ #book .bk-days>*:not(button){font-size:10.5px!important;padding:2px 0!important}
+ #book .bk-times{padding:14px 16px!important}
+ #book .bk-tl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;max-height:none!important;overflow:visible!important}
+ #book .bk-tl button{height:clamp(34px,4.4vh,42px)!important;font-size:14px!important;border-radius:9px!important}
+ #book .bk-side{gap:12px!important}
+ #book .bk-side>button,#book .bk-side .go,#book button[type=submit]{height:50px!important;border-radius:12px!important}
+ #book .bk-card>*:last-child{margin-top:10px!important}
+}
 </style>
