@@ -371,6 +371,17 @@ body{min-height:0}
 @media (max-width:960px){.vis{transition:min-height .55s cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:960px){.app.started:is([data-step=score],[data-step=income],[data-step=down],[data-step=report],[data-step=car]) .vis{min-height:clamp(220px,37dvh,380px)}}
 @media (max-width:960px) and (max-height:700px){.app.started[data-step] .vis{min-height:clamp(200px,33dvh,300px)}.app.started[data-step=contact] .vis{min-height:0}}
+
+/* result: recommended path card */
+.rec{margin-top:clamp(12px,2.2dvh,22px);text-align:left;border:1px solid var(--line);border-radius:16px;padding:clamp(12px,1.8dvh,18px) 18px;background:linear-gradient(180deg,#fff,#fafaf8);position:relative;overflow:hidden}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red,#d7262b)}
+.rec span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red,#d7262b);font-weight:700}
+.rec b{display:block;font-size:clamp(17px,2.2dvh,20px);margin-top:3px}
+.rec p{font-size:14px;color:#555;margin-top:3px}
+.rec ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+.rec li{font-size:13.5px;color:#333;padding-left:20px;position:relative}
+.rec li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2px solid #1f9d55;border-bottom:2px solid #1f9d55;transform:rotate(-45deg)}
+@media (max-height:700px){.rec ul{display:none}}
 </style>
 </head>
 <body>
@@ -422,8 +433,11 @@ const PROGS=[
  {k:'vet',t:'Veterans',ph:'rp-vet',h:'You served. <em>Now let us serve you.</em>',p:'Special lender programs for veterans, active duty and military families.',q:{id:'service',h:'What’s your service status?',p:'Thank you for your service.',o:[['Veteran',3],['Active duty',3],['Reserve / Guard',3],['Military spouse',2]]}},
  {k:'nurse',t:'Nurses',ph:'rp-nurse',h:'Long shifts deserve <em>a car that starts.</em>',p:'RN, LPN, CNA and travel nurses. Night and weekend shifts welcome.',q:{id:'role',h:'What’s your role?',p:'Every healthcare role counts.',o:[['RN',3],['LPN',3],['CNA / Tech',2],['Travel nurse',3],['Student',1],['Other healthcare',2]]}},
  {k:'inf',t:'Influencers',ph:'rp-inf',h:'Drive something <em>worth posting.</em>',p:'Creator income counts. Let’s put you in something that matches the brand.',q:{id:'followers',h:'How big is your audience?',p:'Your biggest platform.',o:[['Under 10K',1],['10K–50K',2],['50K–250K',3],['250K+',3]]}},
- {k:'any',t:'Just need a car',ph:'rp-credit',h:'Any credit. <em>Your next car.</em>',p:'Lease, finance or rent. We find the lender that says yes.',q:null}
+ {k:'any',t:'Need a car now',ph:'rp-credit',h:'Need a car now? <em>Let’s get you moving.</em>',p:'Long-term rental from $299 a week, repo recovery, any credit. From approval to arrival, we move you forward.',q:null},
+ {k:'rent',t:'Long-Term Rental',hide:1,ph:'rp-credit',h:'Don’t just rent a car. <em>Work toward owning one.</em>',p:'Metro Detroit’s #1 long-term rental. $299 a week plus insurance, with credit rebuilding built in.',q:null},
+ {k:'repo',t:'Repo Recovery',hide:1,ph:'rp-credit',h:'A repo doesn’t define you. <em>Let’s get you back.</em>',p:'Many clients drive again within weeks. Rent now, rebuild, then own again.',q:null}
 ];
+const NOW={id:'now',k:'Right now',h:'What’s your car situation right now?',p:'This picks your fastest way back on the road.',o:[['No car, I need one now',3],['Just had a repo',2],['My car is on its last legs',2],['I have a car, want better',1]]};
 const SCORE={id:'score',k:'Credit',h:'Where’s your credit at?',p:'Best guess is fine. We don’t pull your credit here.',two:1,o:[['720+',4],['650–719',3],['580–649',2],['500–579',1],['Under 500',0],['Not sure',1]]};
 const INCOME={id:'income',k:'Income',h:'What do you bring in a month?',p:'Before taxes. Job, 1099, benefits, support. It all counts.',o:[['$5,000+',4],['$3,500–5,000',3],['$2,500–3,500',2],['$1,800–2,500',1],['Under $1,800',0]]};
 const DOWN={id:'down',k:'Down payment',h:'What can you put down?',p:'More down means more lenders say yes. $0 is still an option.',two:1,o:[['$3,000+',4],['$1,500–3,000',3],['$500–1,500',2],['Up to $500',1],['$0',0]]};
@@ -440,7 +454,7 @@ let st={i:0,a:{},prog:null,dir:1};
 const params=new URLSearchParams(location.search);
 const SRC=(params.get('utm_source')||params.get('src')||document.referrer.replace(/^https?:\/\/(www\.)?([^/]+).*/,'$2')||'direct').toLowerCase();
 
-function steps(){const s=[{id:'prog'}];if(st.prog&&st.prog.q)s.push(Object.assign({k:st.prog.t},st.prog.q));s.push(SCORE,INCOME,DOWN,{id:'car'},{id:'contact'});return s}
+function steps(){const s=[{id:'prog'}];if(st.prog&&st.prog.q)s.push(Object.assign({k:st.prog.t},st.prog.q));s.push(NOW,SCORE,INCOME,DOWN,{id:'car'},{id:'contact'});return s}
 function setVis(ph,eb,h,p){const A=$('#visA'),B=$('#visB');const on=A.classList.contains('on')?A:B,off=on===A?B:A;const url=PH(ph);if(on.dataset.ph===ph)return txt();off.style.backgroundImage=`url("${url}")`;off.style.backgroundPosition=({'rp-truck2':'80% 40%'})[ph]||'';off.dataset.ph=ph;const im=new Image();im.onload=im.onerror=()=>{off.classList.add('on');on.classList.remove('on')};im.src=url;txt();function txt(){if(eb)$('#visEb').textContent=eb;if(h)$('#visH').innerHTML=h;if(p)$('#visP').textContent=p}}
 function save(){try{localStorage.setItem('oab_form_draft',JSON.stringify({i:st.i,a:st.a,k:st.prog&&st.prog.k,t:Date.now()}))}catch(e){}}
 function track(ev,v){try{const k='oab_lp_ev';const E=JSON.parse(localStorage.getItem(k)||'[]');E.push([Date.now(),ev,v,SRC]);localStorage.setItem(k,JSON.stringify(E.slice(-500)))}catch(e){}}
@@ -458,8 +472,8 @@ function paint(){
  let h='';
  if(s.id==='prog'){
   h=`<div class="q-k">Step 1 · Your program</div><h2 class="q-h">What brings you in today?</h2><p class="q-p">Pick the one that fits you best. We’ll tailor everything to it.</p>
-  <div class="tiles">${PROGS.filter(p=>p.k!=='any').map(p=>`<button type="button" class="tile ${st.prog&&st.prog.k===p.k?'sel':''}" data-p="${p.k}"><img src="${PH(p.ph)}" alt="" loading="eager"><b>${p.t}</b><i>${AR}</i></button>`).join('')}
-  <button type="button" class="tile plain ${st.prog&&st.prog.k==='any'?'sel':''}" data-p="any"><div><b>None of these, I just need a car</b><small>Any credit. Lease, finance or rent.</small></div><i>${AR}</i></button></div>`;
+  <div class="tiles">${PROGS.filter(p=>p.k!=='any'&&!p.hide).map(p=>`<button type="button" class="tile ${st.prog&&st.prog.k===p.k?'sel':''}" data-p="${p.k}"><img src="${PH(p.ph)}" alt="" loading="eager"><b>${p.t}</b><i>${AR}</i></button>`).join('')}
+  <button type="button" class="tile plain ${st.prog&&['any','rent','repo'].includes(st.prog.k)?'sel':''}" data-p="any"><div><b>Need a car now?</b><small>Long-term rental · repo recovery · any credit</small></div><i>${AR}</i></button></div>`;
  }else if(s.id==='car'){
   const v=st.a.vehicle||'',b=+(st.a.budget||400);
   h=`<div class="q-k">Your car</div><h2 class="q-h">What are you looking to drive?</h2><p class="q-p">Pick a style and slide to a monthly payment that feels right.</p>
@@ -541,12 +555,18 @@ function bind(s){
  }
 }
 function grade(){const a=st.a,sc=+a._score||0,inc=+a._income||0,dn=+a._down||0,pq=st.prog&&st.prog.q?(+a['_'+st.prog.q.id]||0):1;const pts=sc*3+inc*3+dn*2+pq;let t=pts>=24?'A':pts>=14?'B':'C';if(sc>=3&&inc>=2)t='A';if(inc===0&&dn<=1)t='C';return {t,pts}}
+function rec(){const a=st.a,sc=+a._score||0,dn=+a._down||0,inc=+a._income||0,now=a.now||'',pk=st.prog?st.prog.k:'any';
+ if(/repo/i.test(now)||pk==='repo')return {t:'Repo Recovery Plan',l:'A past repo doesn’t define you. Many clients drive again within weeks.',b:['Long-term rental from $299/week to get moving now','Credit to Car when you’re ready to own again']};
+ if(pk==='rent'||(/^No car/.test(now)&&(sc<=1||dn<=1||inc<=1)))return {t:'Long-Term Rental',l:'Drive this week for $299 a week plus insurance.',b:['Credit rebuilding and flexible payments built in','A real pathway to owning your car']};
+ if(a.report==='No credit yet')return {t:'First Time Buyer Program',l:'No credit? We get first-time buyers into their first car.',b:['Your first car builds your credit history','A concierge walks you through every step']};
+ if(dn>=3&&sc<=2&&pk!=='c2c')return {t:'Credit to Car',l:'You have the $1,500 to start. Drive now and build credit.',b:['Every on-time payment builds your score','Upgrade into the car you actually want']};
+ const P=st.prog&&!['any'].includes(pk)?st.prog:null;return P?{t:P.t,l:P.p,b:['A concierge matches you with the right lender','Most answers within 24 hours']}:{t:'Concierge Match',l:'We’ll match you with the lender most likely to say yes.',b:['Lease, finance or rent','Most answers within 24 hours']}}
 function done(){
- const {t,pts}=grade(),a=st.a,name=esc(a.first);
+ const {t,pts}=grade(),a=st.a,name=esc(a.first),R=rec();a.recommended=R.t;
  const lead={id:'L'+Date.now().toString(36).toUpperCase(),at:new Date().toISOString(),program:a.program,tier:t,score:pts,source:SRC,answers:{...a}};
  try{const L=JSON.parse(localStorage.getItem('oab_leads')||'[]');L.unshift(lead);localStorage.setItem('oab_leads',JSON.stringify(L.slice(0,200)));localStorage.removeItem('oab_form_draft')}catch(e){}
  track('lead',(st.prog&&st.prog.k)+':'+t);
- const body=`Hi O Auto Brokers, I just pre-qualified online.\nName: ${a.first} ${a.last}\nPhone: ${a.phone}\nEmail: ${a.email}\nProgram: ${a.program}\nCredit: ${a.score}\nIncome: ${a.income}/mo\nDown: ${a.down}\nLooking for: ${a.vehicle}, about $${a.budget}/mo`;
+ const body=`Hi O Auto Brokers, I just pre-qualified online.\nName: ${a.first} ${a.last}\nPhone: ${a.phone}\nEmail: ${a.email}\nProgram: ${a.program}\nSituation: ${a.now||'-'}\nBest path: ${R.t}\nCredit: ${a.score}\nIncome: ${a.income}/mo\nDown: ${a.down}\nLooking for: ${a.vehicle}, about $${a.budget}/mo`;
  const sms='sms:+13135461388'+(/iPhone|iPad|Mac/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
  const h=new Date().getHours(),open=new Date().getDay()>0&&new Date().getDay()<6&&h>=11&&h<18;
  const T={A:[`You’re in great shape, ${name}.`,open?'You’re at the top of the list. Expect a call in the next 15 minutes.':'You’re at the top of the list. We’ll call you first thing when we open.'],
@@ -557,7 +577,7 @@ function done(){
   <h2>${T[0]}</h2><p>${T[1]}</p>
   <a class="go" href="${sms}">Text my answers to O · get called first ${AR}</a>
   <a class="sec" href="tel:+12488648387">Or call (248) 864-8387</a>
-  <div class="next"><div><em>1</em>We review your answers today</div><div><em>2</em>You get your options by text</div><div><em>3</em>Pick your car, sign, drive</div></div>
+  <div class="rec"><span>Your best path</span><b>${R.t}</b><p>${R.l}</p><ul>${R.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <a class="sec" href="../#inventory" style="margin-top:14px">Browse cars while you wait</a></div>`;
  VSL.stop();
  setVis(st.prog?st.prog.ph:'rp-c2c','You’re pre-qualifying',`Done, ${name}. <em>Let’s get you driving.</em>`,'A real person is reviewing your answers right now.');
