@@ -382,6 +382,11 @@ body{min-height:0}
 .rec li{font-size:13.5px;color:#333;padding-left:20px;position:relative}
 .rec li::before{content:"";position:absolute;left:2px;top:6px;width:10px;height:6px;border-left:2px solid #1f9d55;border-bottom:2px solid #1f9d55;transform:rotate(-45deg)}
 @media (max-height:700px){.rec ul{display:none}}
+
+/* most popular badge on the Long-Term Rental tile */
+.tile .pop{position:absolute;top:10px;left:10px;z-index:1;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#d7262b;padding:5px 9px;border-radius:999px;box-shadow:0 4px 14px rgba(215,38,43,.4)}
+.tile[data-p=rent]{box-shadow:0 0 0 2px #d7262b}
+@media (max-width:420px){.tile .pop{font-size:9.5px;padding:4px 7px;top:7px;left:7px}}
 </style>
 </head>
 <body>
@@ -426,6 +431,7 @@ const $=s=>document.querySelector(s);
 const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const PH=n=>'../photos/lp/'+n+'.jpg?v=3';
 const PROGS=[
+ {k:'rent',t:'Long-Term Rental',pop:1,ph:'../real/oab-cadillac-day.jpg?v=2#',h:'Don’t just rent a car. <em>Work toward owning one.</em>',p:'Metro Detroit’s #1 long-term rental. $299 a week plus insurance, with credit rebuilding built in.',q:{id:'when',h:'When do you need a car?',p:'Most rentals drive off within days.',o:[['Today',3],['This week',3],['This month',2],['Just looking',1]]}},
  {k:'c2c',t:'Credit to Car',ph:'rp-c2c',h:'Drive now. <em>Build credit while you do.</em>',p:'Credit to Car starts at $1,500 down. One client went from 540 to 793 in four months.',q:{id:'c2c_down',h:'Can you put $1,500 toward getting started?',p:'That’s the Credit to Car starting amount.',o:[['Yes, ready now',3],['Within 2 weeks',2],['Within a month',1],['Not right now',0]]}},
  {k:'mom',t:'Single Moms',ph:'rp-mom',h:'You hold it down. <em>We get you rolling.</em>',p:'Safe, reliable family cars with payments that fit a one-income home.',q:{id:'kids',h:'How many kids ride with you?',p:'So we match the right size and safety rating.',o:[['1',2],['2',2],['3',2],['4 or more',2]]}},
  {k:'truck',t:'Truck Drivers',ph:'rp-truck2',h:'You keep it moving. <em>Let’s get you moving.</em>',p:'W-2, 1099 and owner-operator income all count.',q:{id:'pay',h:'How do you get paid?',p:'Every kind of driver income counts.',o:[['W-2 company driver',3],['1099 contractor',2],['Owner-operator',2],['Just starting out',1]]}},
@@ -434,7 +440,6 @@ const PROGS=[
  {k:'nurse',t:'Nurses',ph:'rp-nurse',h:'Long shifts deserve <em>a car that starts.</em>',p:'RN, LPN, CNA and travel nurses. Night and weekend shifts welcome.',q:{id:'role',h:'What’s your role?',p:'Every healthcare role counts.',o:[['RN',3],['LPN',3],['CNA / Tech',2],['Travel nurse',3],['Student',1],['Other healthcare',2]]}},
  {k:'inf',t:'Influencers',ph:'rp-inf',h:'Drive something <em>worth posting.</em>',p:'Creator income counts. Let’s put you in something that matches the brand.',q:{id:'followers',h:'How big is your audience?',p:'Your biggest platform.',o:[['Under 10K',1],['10K–50K',2],['50K–250K',3],['250K+',3]]}},
  {k:'any',t:'Need a car now',ph:'rp-credit',h:'Need a car now? <em>Let’s get you moving.</em>',p:'Long-term rental from $299 a week, repo recovery, any credit. From approval to arrival, we move you forward.',q:null},
- {k:'rent',t:'Long-Term Rental',hide:1,ph:'rp-credit',h:'Don’t just rent a car. <em>Work toward owning one.</em>',p:'Metro Detroit’s #1 long-term rental. $299 a week plus insurance, with credit rebuilding built in.',q:null},
  {k:'repo',t:'Repo Recovery',hide:1,ph:'rp-credit',h:'A repo doesn’t define you. <em>Let’s get you back.</em>',p:'Many clients drive again within weeks. Rent now, rebuild, then own again.',q:null}
 ];
 const NOW={id:'now',k:'Right now',h:'What’s your car situation right now?',p:'This picks your fastest way back on the road.',o:[['No car, I need one now',3],['Just had a repo',2],['My car is on its last legs',2],['I have a car, want better',1]]};
@@ -472,8 +477,8 @@ function paint(){
  let h='';
  if(s.id==='prog'){
   h=`<div class="q-k">Step 1 · Your program</div><h2 class="q-h">What brings you in today?</h2><p class="q-p">Pick the one that fits you best. We’ll tailor everything to it.</p>
-  <div class="tiles">${PROGS.filter(p=>p.k!=='any'&&!p.hide).map(p=>`<button type="button" class="tile ${st.prog&&st.prog.k===p.k?'sel':''}" data-p="${p.k}"><img src="${PH(p.ph)}" alt="" loading="eager"><b>${p.t}</b><i>${AR}</i></button>`).join('')}
-  <button type="button" class="tile plain ${st.prog&&['any','rent','repo'].includes(st.prog.k)?'sel':''}" data-p="any"><div><b>Need a car now?</b><small>Long-term rental · repo recovery · any credit</small></div><i>${AR}</i></button></div>`;
+  <div class="tiles">${PROGS.filter(p=>p.k!=='any'&&!p.hide).map(p=>`<button type="button" class="tile ${st.prog&&st.prog.k===p.k?'sel':''}" data-p="${p.k}"><img src="${PH(p.ph)}" alt="" loading="eager">${p.pop?'<span class="pop">Most popular</span>':''}<b>${p.t}</b><i>${AR}</i></button>`).join('')}
+  <button type="button" class="tile plain ${st.prog&&['any','rent','repo'].includes(st.prog.k)?'sel':''}" data-p="any"><div><b>Need a car now?</b><small>Repo recovery · any credit · we find a way</small></div><i>${AR}</i></button></div>`;
  }else if(s.id==='car'){
   const v=st.a.vehicle||'',b=+(st.a.budget||400);
   h=`<div class="q-k">Your car</div><h2 class="q-h">What are you looking to drive?</h2><p class="q-p">Pick a style and slide to a monthly payment that feels right.</p>
@@ -587,7 +592,7 @@ $('#back').onclick=()=>{if(st.i>0){st.i--;st.dir=-1;save();paint()}};
 /* start: deep link ?p=, or resume a recent draft */
 const pk=params.get('p');let p0=PROGS.find(x=>x.k===pk);
 try{const d=JSON.parse(localStorage.getItem('oab_form_draft')||'null');if(!p0&&d&&Date.now()-d.t<3*864e5&&d.i>0){st.a=d.a||{};st.prog=PROGS.find(x=>x.k===d.k)||null;st.i=Math.min(d.i,steps().length-1)}}catch(e){}
-const v0=st.prog||p0||PROGS[0];const v0i=(st.prog||p0)&&LP[v0.k]?LP[v0.k][0]:v0.ph;$('#visA').style.backgroundImage=`url("${PH(v0i)}")`;$('#visA').dataset.ph=v0i;
+const v0=st.prog||p0||PROGS.find(x=>x.k==='c2c');const v0i=(st.prog||p0)&&LP[v0.k]?LP[v0.k][0]:v0.ph;$('#visA').style.backgroundImage=`url("${PH(v0i)}")`;$('#visA').dataset.ph=v0i;
 if(p0){st.prog=p0;st.a.program=p0.t;st.i=1;$('#visEb').textContent=p0.t;$('#visH').innerHTML=p0.h;$('#visP').textContent=p0.p}
 else if(st.prog){$('#visEb').textContent=st.prog.t;$('#visH').innerHTML=st.prog.h;$('#visP').textContent=st.prog.p}
 paint();track('view',pk||'');
