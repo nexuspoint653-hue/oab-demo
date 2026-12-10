@@ -3075,26 +3075,56 @@ function drawGrid(){
 let gIdx=0,down=1500;
 function vDetail(id){
   const c=byId(id);if(!c)return vInventory();
-  const gal=[c.ph].concat(c.gal||[]);
-  const sim=CARS.filter(x=>x.body===c.body&&x.id!==c.id).slice(0,2);
-  return `<section class="page-top" style="border:0;padding-bottom:0"><div class="wrap"><div class="crumbs"><a href="#home">Home</a><span>/</span><a href="#inventory">Inventory</a><span>/</span><span>${c.make} ${c.model}</span></div></div></section>
-  <div class="wrap det" style="background:#fff0">
-    <div>
-      <div class="gal" id="gal"><div class="ph main"><img id="gMain" src="${P(gal[0])}" alt="${esc(c.year+' '+c.make+' '+c.model)}" ${c.pos?`style="object-position:${c.pos}"`:''} onerror="this.remove()"></div>${gal.map((g,i)=>`<button class="ph th" data-g="${g}">${`<img src="${P(g)}" alt="" loading="lazy" onerror="this.remove()">`}</button>`).join('')}</div>
-      <div class="dcard"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><span class="eb">${c.id} · ${c.body}</span><h1 style="font-size:clamp(28px,3.4vw,40px);margin-top:10px">${c.year} ${c.make} ${c.model}</h1></div><span class="chip ${c.type==='Lease'?'red':'dk'}" style="font-size:12px;padding:6px 12px">${c.type} · 10,000 mi/yr</span></div>
-        <div class="sgrid" style="margin-top:22px">${[['Drivetrain',c.drive],['Seating',c.seats],['Economy',c.mpg],['Term','36 months']].map(s=>`<div class="sg"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div></div>
-      <div class="dcard"><h3>About this ${c.body.toLowerCase()}</h3><p>The ${c.year} ${c.make} ${c.model} is one of our most requested ${c.body.toLowerCase()}s. We source it from our dealer network at the best price we can find today, then match you with a lender that fits your credit. Custom photos and a video walk-around are available on request.</p></div>
-      <div class="dcard"><h3>Included with every OAB deal</h3><div class="flist">${['Free vehicle history report','Insurance quotes from several providers','Digital document signing','Home or office delivery','Fair value on your trade-in','One concierge from start to finish'].map(f=>`<div>${ic('check')}${f}</div>`).join('')}</div></div>
-      ${sim.length?`<div style="margin-top:40px"><div class="sh-row" style="margin-bottom:20px"><h3 style="font-size:24px">Similar ${c.body}s</h3><a class="link" href="#inventory">View all ${ic('arrow')}</a></div><div class="vgrid">${sim.map(vcard).join('')}</div></div>`:''}
+  const gal=[c.ph].concat(c.gal||[]);window.DMG=gal;window.DMI=0;
+  const name=`${c.year} ${c.make} ${c.model}`,alt=esc(name);
+  const sim=CARS.filter(x=>x.body===c.body&&x.id!==c.id).slice(0,3);
+  const term=c.type==='Lease'?36:60,due=1500;
+  const rows=[['Year',c.year],['Make',c.make],['Model',c.model],['Body style',c.body],['Drivetrain',c.drive],['Seating',c.seats],['Fuel economy',c.mpg],['Offer type',c.type],['Term',term+' months'],...(c.type==='Lease'?[['Mileage','10,000 mi/yr']]:[]),['Delivery','Southfield pickup or home delivery']];
+  const inc=['Free vehicle history report','Insurance quotes','Digital signing','Home or office delivery','Trade-in value','One concierge, start to finish','Credit rebuilding guidance'];
+  const card=x=>`<article class="dm-c"><div class="dm-ct"><div><span>${x.year} ${x.make}</span><b>${esc(x.model)}</b><small>${x.type} · ${x.body}</small></div><img src="${P(x.ph)}" alt="" loading="lazy" onerror="this.remove()"></div>
+    <div class="dm-p"><b>${fmt(x.pay)}</b><span>/mo<br>+ tax</span></div><p class="dm-t"><b>${x.type==='Lease'?36:60}</b> mo${x.type==='Lease'?', <b>10,000</b> mi/yr':''}, <b>$1,500</b> due at signing</p>
+    <div class="dm-cb"><a class="dm-b2" href="#car-${x.id}">Details</a><a class="dm-b1" href="start/" data-car="${x.id}">Get pre-qualified</a></div></article>`;
+  return `<section class="dm"><div class="wrap">
+  <a class="dm-back" href="#inventory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to inventory</a>
+  <span class="dm-eb">${c.type} offer · ${c.id}</span>
+  <h1 class="dm-h">${esc(name)}</h1>
+  <div class="dm-tags"><span>${c.type}</span><span>${c.body}</span><span>${c.drive}</span><span class="ok">Bad credit welcome</span></div>
+  <div class="dm-main">
+    <div class="dm-l">
+      <div class="dm-gal" id="gal">
+        <div class="dm-img"><img id="gMain" src="${P(gal[0])}" alt="${alt}" ${c.pos?`style="object-position:${c.pos}"`:''} onerror="this.style.opacity=0">
+          <button type="button" class="dm-ar l" aria-label="Previous photo" onclick="dmNav(-1)"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <button type="button" class="dm-ar r" aria-label="Next photo" onclick="dmNav(1)"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          <div class="dm-dots">${gal.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
+        <div class="dm-ths">${gal.map((g,i)=>`<button type="button" class="ph th ${i?'':'on'}" data-g="${g}" onclick="DMI=${i};dmDots()"><img src="${P(g)}" alt="" loading="lazy" onerror="this.remove()"></button>`).join('')}</div>
+        <p class="dm-note">Image is representative. Exact color and options are confirmed with your concierge.</p>
+      </div>
+      <div class="dm-price">
+        <div class="dm-p big"><b class="num" id="est">${fmt(c.pay)}</b><span>/mo<br>+ tax</span></div>
+        <p class="dm-t"><b>${term}</b> mo${c.type==='Lease'?', <b>10,000</b> mi/yr':''}, <b id="dueV">${fmt(due)}</b> due at signing</p>
+        <p class="dm-t2">Lower down payments available on approval.</p>
+        <div class="dm-dis"><p>Before tax, with estimated fees. Final payment depends on lender approval and your credit tier.</p><p>Applying does not affect your credit.</p></div>
+        <button type="button" class="dm-link" onclick="this.nextElementSibling.classList.toggle('on');this.classList.toggle('on')">Customize down payment</button>
+        <div class="dm-cz"><div class="dm-czr"><span>Due at signing</span><b id="downV">${fmt(down)}</b></div><input type="range" id="down" min="0" max="5000" step="250" value="${down}" aria-label="Down payment" data-pay="${c.pay}" oninput="document.getElementById('dueV').textContent=document.getElementById('downV').textContent"></div>
+      </div>
     </div>
-    <aside class="side">
-      <div class="buy"><span class="eb" style="color:#ffffffa0">Estimated payment</span><div class="pr"><b class="num" id="est">${fmt(c.pay)}</b><span>/mo</span></div>
-        <div class="calc"><div class="row"><span>Down payment</span><b id="downV">${fmt(down)}</b></div><input type="range" id="down" min="0" max="5000" step="250" value="${down}" aria-label="Down payment" data-pay="${c.pay}"><div class="row"><span>Credit</span><b>Rebuilding</b></div><div class="row"><span>Approval</span><b>~24 hours</b></div></div>
-        <a class="btn red" href="#apply" data-car="${c.id}">Get approved for this car ${ic('arrow')}</a><button class="btn glass" id="ask">Ask about this vehicle</button>
-        <p style="font-size:12px;color:#ffffff80;position:relative">Estimate only. Final payment depends on lender approval. Applying does not affect your credit.</p></div>
-      <div class="help"><span class="av">OR</span><div><b>Orlando · Owner</b><span>Replies within the hour · 248-864-8387</span></div></div>
-    </aside></div>`;
+    <div class="dm-r">
+      <h3 class="dm-k">The car</h3>
+      <dl class="dm-tbl">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(String(r[1]))}</dd></div>`).join('')}</dl>
+      <h3 class="dm-k" style="margin-top:22px">Included with your deal</h3>
+      <div class="dm-chips">${inc.map((x,i)=>`<span class="${i>3?'more':''}">${x}</span>`).join('')}<button type="button" class="dm-sm" onclick="this.parentElement.classList.add('all');this.remove()">Show ${inc.length-4} more</button></div>
+      <div class="dm-help"><span class="av">OR</span><div><b>Orlando · Owner</b><small>Replies within the hour · (248) 864-8387</small></div></div>
+      <div class="dm-act"><button type="button" class="dm-b2" id="ask">Ask about this car</button><a class="dm-b1" href="start/" data-car="${c.id}">Get pre-qualified ${ic('arrow')}</a></div>
+    </div>
+  </div>
+  <div class="dm-row">
+    <div class="dm-alt"><span>${esc(name)}</span><b>Like this price but want a different build?</b><p>This offer isn’t tied to one car. Tell us the color and options you want and we’ll match it from our dealer network.</p><strong>From ${fmt(c.pay)}/mo + tax</strong><a class="dm-b1" href="start/">Tell us what you want ${ic('arrow')}</a></div>
+    ${sim.map(card).join('')}
+  </div>
+  </div></section>`;
 }
+window.dmDots=function(){document.querySelectorAll('.dm-dots i').forEach((d,i)=>d.classList.toggle('on',i===DMI))};
+window.dmNav=function(d){const g=window.DMG||[];if(!g.length)return;DMI=(DMI+d+g.length)%g.length;const m=document.getElementById('gMain');if(m){m.style.opacity=1;m.src=P(g[DMI])}document.querySelectorAll('#gal .th').forEach((t,i)=>t.classList.toggle('on',i===DMI));dmDots()};
 
 /* ---------- APPLY (multi-step) ---------- */
 const A_DEMO=()=>({first:'Jaylen',last:'Brooks',phone:'(313) 555-0110',email:'jaylen.brooks@example.com',score:'580–639',hist:['Repossession'],emp:'Employed',income:'3800',employer:'Beaumont Health',body:'SUV',goal:420,hasDown:'Yes',downAmt:'1500'});
@@ -3289,7 +3319,7 @@ function vHome(){
     <div class="pbx-wall" aria-hidden="true"><div class="pbx-tilt" id="pbWall">${pbWall(0)}</div></div>
   </div></section>
   ${ldHTML(pop)}
-  <div class="brands br2" aria-label="Brands we work with"><div class="br2-vp"><div class="br2-tr">${[0,1].map(k=>['Cadillac','Ram','Lincoln','Buick','Ford','Chevrolet','Jeep','GMC','Hummer EV','Dodge'].map(b=>{const L={Chevrolet:'chevrolet',Ford:'ford',Lincoln:'lincoln',Jeep:'jeep',Cadillac:'cadillac',Buick:'buick',GMC:'gmc',Dodge:'dodge',Ram:'ram','Hummer EV':'hummer'}[b];return `<div class="br2-i"${k?' aria-hidden="true"':''}>${L?`<img class="lg-${L}" src="brand/logo-${L}.png" alt="${k?'':b}" loading="lazy">`:`<span class="br2-w w-${b.toLowerCase().replace(/\s+/g,'')}">${b}</span>`}</div>`}).join('')).join('')}</div></div></div>
+  <div class="brands br2" aria-label="Brands we work with"><div class="br2-vp"><div class="br2-tr">${[0,1].map(k=>[['Buick','logo-buick.png','b-buick'],['Chevrolet','si-chevrolet.svg','b-chevy'],['GMC','logo-gmc.png','b-gmc'],['Cadillac','si-cadillac.svg','b-cad'],['Ford','si-ford.svg','b-ford'],['Chrysler','si-chrysler.svg','b-chrys'],['BMW','si-bmw.svg','b-bmw'],['Mercedes-Benz','si-mercedes.svg','b-benz'],['Kia','si-kia.svg','b-kia']].map(([b,f,c])=>`<div class="br2-i"${k?' aria-hidden="true"':''}><img class="${c}" src="brand/${f}?v=2" alt="${k?'':b}" loading="lazy"></div>`).join('')).join('')}</div></div></div>
 
 
 
@@ -4303,21 +4333,21 @@ const IG_REELS=[
 const igId=u=>{const m=String(u||'').match(/instagram\.com\/(?:[^/]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);return m?{t:m[1]==='reels'?'reel':m[1],id:m[2]}:null};
 
 const PROGRAMS=[
- {k:'c2c',n:'01',tag:'Credit to Car',t:'C2C Program',price:'$1,500',sub:'to get started',p:'Get into a newer car while you build the credit for the one you really want.',kw:'C2C',cta:'Get pre-qualified',href:'start/?p=c2c'},
- {k:'mom',n:'02',tag:'Single moms',t:'Single Moms Package',price:'Any',sub:'credit welcome',p:'School drop-offs, work, groceries. A car your family can count on, with credit help included.',kw:'MOM',cta:'Get pre-qualified',href:'start/?p=mom'},
- {k:'truck',n:'03',tag:'Truck drivers',t:'Truck Drivers Program',price:'CDL',sub:'W-2, 1099 & owner-ops',p:'Company drivers, contractors and owner-operators. Your road income counts.',kw:'TRUCK',cta:'Get pre-qualified',href:'start/?p=truck'},
- {k:'credit',n:'04',tag:'Challenged credit',t:'Challenged Credit',price:'500+',sub:'scores welcome',p:'Repos, bankruptcies, collections or no credit at all. We know which lenders say yes.',kw:'CREDIT',cta:'Get pre-qualified',href:'start/?p=credit'},
- {k:'vet',n:'05',tag:'Veterans',t:'Veterans Program',price:'VA',sub:'military income counts',p:'Thank you for your service. Priority scheduling and lenders who understand military pay.',kw:'VET',cta:'Get pre-qualified',href:'start/?p=vet'},
- {k:'nurse',n:'06',tag:'Nurses',t:'Nurses Program',price:'RN · LPN',sub:'CNA & travel nurses too',p:'Long shifts need a car that starts. Approvals built around your schedule.',kw:'NURSE',cta:'Get pre-qualified',href:'start/?p=nurse'},
- {k:'inf',n:'07',tag:'Influencers',t:'Influencers Package',price:'Collab',sub:'creator partnerships',p:'Drive something worth posting. Content partnerships and creator-friendly financing.',kw:'DRIVE',cta:'Get pre-qualified',href:'start/?p=inf'},
- {k:'rent',n:'08',tag:'Long-term rental',t:'Long-Term Rental',price:'$299',sub:'/week + insurance',p:'Reliable transportation today. Upgrade or downsize as your budget changes.',kw:'RENT',cta:'Get started',href:'start/?p=rent'},
+ {k:'rent',n:'01',pop:1,tag:'Most popular',t:'Long-Term Rental',price:'$299',sub:'/week + insurance',p:'Metro Detroit’s #1 long-term rental. Don’t just rent a car, work toward owning one, with credit rebuilding built in.',kw:'RENT',cta:'Get started',href:'start/?p=rent'},
+ {k:'c2c',n:'02',tag:'Credit to Car',t:'C2C Program',price:'$1,500',sub:'to get started',p:'Get into a newer car while you build the credit for the one you really want.',kw:'C2C',cta:'Get pre-qualified',href:'start/?p=c2c'},
+ {k:'mom',n:'03',tag:'Single moms',t:'Single Moms Package',price:'Any',sub:'credit welcome',p:'School drop-offs, work, groceries. A car your family can count on, with credit help included.',kw:'MOM',cta:'Get pre-qualified',href:'start/?p=mom'},
+ {k:'truck',n:'04',tag:'Truck drivers',t:'Truck Drivers Program',price:'CDL',sub:'W-2, 1099 & owner-ops',p:'Company drivers, contractors and owner-operators. Your road income counts.',kw:'TRUCK',cta:'Get pre-qualified',href:'start/?p=truck'},
+ {k:'credit',n:'05',tag:'Challenged credit',t:'Challenged Credit',price:'500+',sub:'scores welcome',p:'Repos, bankruptcies, collections or no credit at all. We know which lenders say yes.',kw:'CREDIT',cta:'Get pre-qualified',href:'start/?p=credit'},
+ {k:'vet',n:'06',tag:'Veterans',t:'Veterans Program',price:'VA',sub:'military income counts',p:'Thank you for your service. Priority scheduling and lenders who understand military pay.',kw:'VET',cta:'Get pre-qualified',href:'start/?p=vet'},
+ {k:'nurse',n:'07',tag:'Nurses',t:'Nurses Program',price:'RN · LPN',sub:'CNA & travel nurses too',p:'Long shifts need a car that starts. Approvals built around your schedule.',kw:'NURSE',cta:'Get pre-qualified',href:'start/?p=nurse'},
+ {k:'inf',n:'08',tag:'Influencers',t:'Influencers Package',price:'Collab',sub:'creator partnerships',p:'Drive something worth posting. Content partnerships and creator-friendly financing.',kw:'DRIVE',cta:'Get pre-qualified',href:'start/?p=inf'},
  {k:'sell',n:'09',tag:'Can’t afford your car?',t:'Car Payment Help',price:'Help',sub:'same-day call back',p:'Behind on payments? We’ll help you find a way out before a missed payment turns into a repo.',kw:'HELP',cta:'Get help now',href:'#sell'}
 ];
 
 function progHTML(){return `<section class="sec dark pg12" id="programs"><div class="wrap wide">
   <div class="pg12-h"><div class="rv"><span class="eb">Step 1 · Programs</span><h2>Pick your way in</h2></div>
     <p class="rv">Text a keyword to <a href="${sms()}">${BIZ.text}</a> and a real person answers.</p></div>
-  <div class="pg12-g">${PROGRAMS.map(x=>`<article class="pg12-c rv" data-k="${x.k}">
+  <div class="pg12-g">${PROGRAMS.map(x=>`<article class="pg12-c rv${x.pop?' pop':''}" data-k="${x.k}">
     <div class="pg12-top"><span class="pg12-n">${x.n}</span><span class="pg12-tag">${x.tag}</span></div>
     <h3>${x.t}</h3>
     <div class="pg12-pr"><b>${x.price}</b><span>${x.sub}</span></div>
@@ -4367,16 +4397,16 @@ const SL_RANK={behind:['sell','trade','rent'],high:['trade','refi','sell'],lease
 
 
 const PX=[
+ {k:'rent',t:'Long-Term Rental',hook:'Most popular · Metro Detroit’s #1 long-term rental.',who:['No car right now','Back on the road after a repo','Between cars'],how:['Pick a reliable car','$299 a week plus insurance','Build credit and work toward owning it'],only:'Don’t just rent a car. Work toward owning one. Credit rebuilding and flexible payments included.',ph:['lp-c2c-w','lp-hero']},
  {k:'c2c',t:'Credit to Car',hook:'Drive now. Build credit. Upgrade.',who:['Rebuilding credit','First-time buyers','Need a car now'],how:['Start with $1,500 down','Drive a reliable car today','On-time payments build your score, then you upgrade'],only:'Transportation today and a credit plan toward the car you actually want, under one roof.',ph:['lp-c2c','lp-c2c-w']},
  {k:'mom',t:'Single Moms',hook:'A car your family can count on.',who:['One-income homes','Any credit','Room for the kids'],how:['Tell us who rides with you','We match safe, reliable family cars','A payment that fits, credit help built in'],only:'Family-first matching with credit coaching included, not just a sale.',ph:['real/oab-mom-confetti','lp-mom']},
  {k:'truck',t:'Truck Drivers',hook:'Your road income counts.',who:['W-2 company drivers','1099 contractors','Owner-operators'],how:['Tell us how you get paid','We go to lenders who read road income','Approved, even if you just started'],only:'Lenders who understand settlements, per diem and seasonal miles.',ph:['lp-truck','lp-truck-w']},
  {k:'credit',t:'Challenged Credit',hook:'Repo, bankruptcy, collections? Still a yes.',who:['Repo or bankruptcy','Collections','No credit at all'],how:['Share what’s on your report','We go straight to lenders who say yes','Most answers within 24 hours'],only:'Drive today and rebuild toward the car you really want.',ph:['real/oab-cadillac-day','lp-credit']},
  {k:'vet',t:'Veterans',hook:'Thank you. Let us handle the car.',who:['Veterans','Active duty, reserve, guard','Military spouses'],how:['Tell us your branch and status','Priority scheduling','Lenders who understand military pay'],only:'A program built for service members, with priority handling start to finish.',ph:['lp-vet','lp-vet2']},
  {k:'nurse',t:'Nurses',hook:'Long shifts need a car that starts.',who:['RN · LPN · CNA','Travel nurses','Night and weekend shifts'],how:['Tell us your role','Approvals built around your schedule','A car that starts every time'],only:'Shift-friendly approvals and appointments that work around your schedule.',ph:['lp-nurse','lp-nurse']},
- {k:'rent',t:'Long-Term Rental',hook:'Metro Detroit’s #1 long-term rental.',who:['No car right now','Back on the road after a repo','Between cars'],how:['Pick a reliable car','$299 a week plus insurance','Build credit and work toward owning it'],only:'Don’t just rent a car. Work toward owning one. Credit rebuilding and flexible payments included.',ph:['lp-c2c-w','lp-hero']},
  {k:'inf',t:'Influencers',hook:'Drive something worth posting.',who:['Creators','Influencers','Personal brands'],how:['Show us your platform','Creator-friendly financing','Real content partnerships with OAB'],only:'Financing plus content collabs. Your audience is part of the deal.',ph:['lp-inf','real/oab-rangerover']}];
 const PX_CUES={"c2c":[24.39,[[0.3,2.88,"This is Credit to Car, from O Auto Brokers."],[3.3,7.58,"Start with fifteen hundred down, and drive away in a reliable car now."],[8.0,12.69,"Every on-time payment builds your credit, so your next car is the one you actually want."],[13.11,16.87,"No dealership runaround. One concierge, start to finish."],[17.29,20.05,"Answer a few questions, and we'll show you what you qualify for."],[21.02,23.79,"If you can dream it, you can drive it!"]]],"mom":[24.21,[[0.3,2.56,"Single moms, this one is for you."],[2.98,7.79,"School drop-offs, work, groceries. You need a car you can count on."],[8.21,12.76,"We match safe, reliable family cars with payments that fit a one-income home, and credit help comes built in."],[13.18,17.39,"You hold it down. We'll get you rolling."],[17.81,19.87,"Answer a few quick questions to see your options."],[20.84,23.61,"If you can dream it, you can drive it!"]]],"truck":[20.66,[[0.3,2.79,"Truck drivers, you keep this country moving."],[3.21,8.98,"W-2, 1099, or owner-operator. Every kind of road income counts with us."],[9.4,13.43,"We work with lenders who understand how you get paid, even if you're just starting out."],[13.85,16.32,"Tell us how you get paid, and we'll find the right fit."],[17.29,20.06,"If you can dream it, you can drive it!"]]],"credit":[23.87,[[0.3,4.12,"Repo? Bankruptcy? Collections? You're still a yes."],[4.54,8.98,"Low scores, no credit, or a rough past. That's every day for us."],[9.4,13.49,"We know which lenders say yes, and most answers come back within twenty-four hours."],[13.91,17.67,"Get transportation today, and rebuild toward the car you really want."],[18.09,19.53,"Let's start with what's on your report."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"vet":[23.87,[[0.3,4.2,"To every veteran and military family, thank you for your service."],[4.62,9.7,"Our Veterans Program gives you priority scheduling, and lenders who understand military pay."],[10.12,15.67,"Active duty, reserve, guard, or military spouse. Your service counts here."],[16.09,19.53,"Let us take care of the car, so you can take care of what matters."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"nurse":[24.52,[[0.3,4.26,"Nurses, you take care of everyone. Let us take care of you."],[4.68,12.22,"RN, LPN, CNA, or travel nurse. Your income counts, even with night and weekend shifts."],[12.64,17.49,"We build approvals around your schedule, and get you into a car that starts every time."],[17.91,20.18,"Tell us your role, and we'll match you in minutes."],[21.15,23.92,"If you can dream it, you can drive it!"]]],"inf":[19.95,[[0.3,2.85,"Creators, drive something worth posting."],[3.27,8.35,"Our Influencers Package pairs creator-friendly financing with real content partnerships."],[8.77,11.82,"Your audience is your business, and we treat it that way."],[12.24,15.61,"Show us your platform, and let's put you in a car that matches your brand."],[16.58,19.35,"If you can dream it, you can drive it!"]]]};
-const PXI=n=>n.includes('/')?'photos/'+n+'.jpg?v=1':'photos/lp/'+n+'.jpg?v=3';
+const PXI=n=>n.includes('/')?'photos/'+n+'.jpg?v=2':'photos/lp/'+n+'.jpg?v=3';
 function pxHTML(){const x=PX[0];return `<section class="sec dark px12" id="explained"><div class="wrap wide">
   <div class="px12-h rv"><div><span class="eb">Program guide</span><h2>Which program was <em>made for you?</em></h2></div>
     <p>Tap a program and hear how it works in 20 seconds. Nobody else in Michigan puts all of these under one roof.</p></div>
@@ -5475,3 +5505,58 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 }
 </style>
 <style>.px12-s.nocue .px12-ctl{display:none}.px12-s.nocue .px12-cap p{display:none}</style>
+<style>.pg12-c.pop{border-color:#d7262b!important;box-shadow:0 0 0 1px #d7262b,0 24px 50px -30px rgba(215,38,43,.55)!important}.pg12-c.pop .pg12-tag{background:#d7262b!important;color:#fff!important;padding:4px 9px;border-radius:999px}</style>
+<style>
+/* brands strip: Buick, Chevy, GMC, Cadillac, Ford, Chrysler, BMW, Mercedes-Benz, Kia — one silver style */
+.br2-i img{max-width:70%!important;object-fit:contain}
+.br2-i .b-buick,.br2-i .b-gmc{filter:grayscale(1) brightness(1.35)!important}
+.br2-i .b-buick{height:70px!important}.br2-i .b-gmc{height:34px!important}
+.br2-i .b-chevy{height:62px!important}.br2-i .b-cad{height:72px!important}.br2-i .b-ford{height:72px!important}
+.br2-i .b-chrys{height:80px!important}.br2-i .b-bmw{height:54px!important}.br2-i .b-benz{height:54px!important}.br2-i .b-kia{height:72px!important}
+@media (max-width:760px){.br2-i .b-buick{height:50px!important}.br2-i .b-cad,.br2-i .b-ford,.br2-i .b-kia,.br2-i .b-chrys{height:56px!important}.br2-i .b-chevy{height:48px!important}.br2-i .b-bmw,.br2-i .b-benz{height:42px!important}.br2-i .b-gmc{height:26px!important}}
+</style>
+<style>
+/* vehicle detail: DriveMatch-style offer layout */
+.dm{background:#F6F7F8;color:#14161A;padding:calc(var(--nav-h,96px) + 24px) 0 80px}
+.dm .wrap{max-width:1180px}
+.dm-back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#3a3d44;font-weight:500}.dm-back svg{width:14px;height:14px}.dm-back:hover{color:#d7262b}
+.dm-eb{display:block;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#d7262b}
+.dm-h{font-family:var(--f-title);font-size:clamp(28px,3.2vw,42px);line-height:1.05;text-transform:uppercase;margin-top:6px;color:#14161A}
+.dm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.dm-tags span{font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #DADDE2;background:#fff;color:#3a3d44}.dm-tags .ok{border-color:#bfe3cc;background:#eefaf2;color:#17733b}
+.dm-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:22px;background:#fff;border:1px solid #E6E8EB;border-radius:22px;padding:24px;box-shadow:0 30px 60px -45px rgba(20,22,26,.35)}
+.dm-gal{background:#EEF1F4;border-radius:16px;padding:14px 14px 10px}
+.dm-img{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;border-radius:12px}
+.dm-img img{width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.dm-ar{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid #DADDE2;color:#14161A;display:grid;place-items:center;box-shadow:0 6px 16px -8px rgba(0,0,0,.3);transition:transform .2s,color .2s}
+.dm-ar svg{width:15px;height:15px}.dm-ar.l{left:8px}.dm-ar.r{right:8px}.dm-ar:hover{color:#d7262b;transform:translateY(-50%) scale(1.06)}
+.dm-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}.dm-dots i{width:7px;height:7px;border-radius:50%;background:#C5CAD1;transition:background .2s,width .2s}.dm-dots i.on{background:#d7262b;width:18px;border-radius:4px}
+.dm-ths{display:flex;gap:8px;margin-top:10px}.dm-ths .th{flex:1;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#fff;border:2px solid transparent;padding:0}.dm-ths .th img{width:100%;height:100%;object-fit:cover}.dm-ths .th.on{border-color:#d7262b}
+.dm-note{font-size:12px;color:#6b7078;text-align:center;margin-top:8px}
+.dm-price{margin-top:18px}
+.dm-p{display:flex;align-items:flex-end;gap:6px}.dm-p b{font-family:var(--f-title);font-size:34px;line-height:1;color:#d7262b}.dm-p span{font-size:12px;line-height:1.15;color:#3a3d44;font-weight:600;padding-bottom:3px}
+.dm-p.big b{font-size:48px}
+.dm-t{margin-top:8px;font-size:15px;color:#3a3d44}.dm-t b{color:#14161A}
+.dm-t2{font-size:14px;color:#3a3d44;margin-top:2px}
+.dm-dis{margin-top:12px;padding-top:12px;border-top:1px solid #E6E8EB;font-size:12.5px;color:#6b7078;display:grid;gap:4px}
+.dm-link{margin-top:10px;font-size:14px;font-weight:600;color:#d7262b;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0}
+.dm-cz{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#F6F7F8}.dm-cz.on{display:block}
+.dm-czr{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.dm-cz input{width:100%;accent-color:#d7262b}
+.dm-k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6b7078}
+.dm-tbl{margin:10px 0 0}.dm-tbl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #EEF0F2;font-size:14.5px}.dm-tbl dt{color:#6b7078}.dm-tbl dd{margin:0;font-weight:600;color:#14161A}
+.dm-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.dm-chips span{font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;background:#FDECEC;color:#a51d21}.dm-chips span.more{display:none}.dm-chips.all span.more{display:inline-block}
+.dm-sm{font-size:13px;font-weight:600;color:#3a3d44;background:none;border:0;padding:6px 4px}
+.dm-help{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px;border-radius:14px;background:#F6F7F8}.dm-help .av{width:40px;height:40px;border-radius:50%;background:#14161A;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}.dm-help b{display:block;font-size:14px}.dm-help small{font-size:12.5px;color:#6b7078}
+.dm-act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding-top:16px;border-top:1px solid #E6E8EB}
+.dm-b1,.dm-b2{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:14px;white-space:nowrap;transition:filter .2s,border-color .2s}
+.dm-b1{background:#d7262b;color:#fff!important}.dm-b1:hover{filter:brightness(1.08)}.dm-b1 svg{width:14px;height:14px}
+.dm-b2{background:#fff;border:1px solid #CDD1D6;color:#14161A!important}.dm-b2:hover{border-color:#14161A}
+.dm-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.dm-alt{border:1.5px dashed #e7a5a7;background:#FFF6F6;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.dm-alt span{font-size:12px;color:#6b7078}.dm-alt b{font-size:16px;line-height:1.25}.dm-alt p{font-size:13.5px;color:#3a3d44}.dm-alt strong{font-family:var(--f-title);font-size:20px;color:#d7262b;margin-top:auto}.dm-alt .dm-b1{margin-top:8px}
+.dm-c{background:#fff;border:1px solid #E6E8EB;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,box-shadow .2s}.dm-c:hover{border-color:#d7262b;box-shadow:0 20px 40px -30px rgba(215,38,43,.5)}
+.dm-ct{display:flex;justify-content:space-between;gap:8px}.dm-ct span{font-size:12px;color:#6b7078}.dm-ct b{display:block;font-size:15px}.dm-ct small{font-size:12px;color:#6b7078}.dm-ct img{width:52%;aspect-ratio:16/10;object-fit:contain}
+.dm-c .dm-t{font-size:13px;margin-top:2px}
+.dm-cb{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:auto;padding-top:10px}.dm-cb a{height:40px;font-size:13px;padding:0 10px}
+@media (max-width:1000px){.dm-main{grid-template-columns:1fr}.dm-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.dm{padding-top:88px!important}.dm-main{padding:14px;border-radius:18px}.dm-row{grid-template-columns:1fr}.dm-tbl div{grid-template-columns:110px 1fr}.dm-act a,.dm-act button{flex:1}.dm-p.big b{font-size:40px}}
+</style>
