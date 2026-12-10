@@ -357,6 +357,20 @@ body{min-height:0}
 .stage{padding-bottom:22px!important;margin-bottom:-18px!important}
 .tile.plain:hover{transform:translateY(-2px)!important;box-shadow:0 18px 34px -22px rgba(0,0,0,.28)!important}
 @media (max-width:960px) and (min-height:640px){.app.started .vis-copy p.vsl-line{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13.5px;min-height:2.8em;margin-top:4px}}
+
+/* mobile: bigger photo header once a program is picked; questions sit lower */
+@media (max-width:960px){
+ .app.started .vis{min-height:clamp(220px,44dvh,420px);display:flex;flex-direction:column}
+ .app.started .vis-inner{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+ .app.started .vis-copy{margin-top:auto!important}
+ .vsl.needs-sound #vslMute{animation:vpulse 1.6s ease-in-out infinite;background:#fff;color:#111}
+}
+@media (max-width:960px) and (max-height:700px){.app.started .vis{min-height:clamp(200px,33dvh,300px)}}
+@media (max-width:960px){.app.started .opt{min-height:clamp(40px,5.6dvh,54px)}}
+@media (max-width:960px){.app.started[data-step=contact] .vis{min-height:0}.app.started[data-step=contact] .vsl{display:none!important}}
+@media (max-width:960px){.vis{transition:min-height .55s cubic-bezier(.2,.8,.2,1)}}
+@media (max-width:960px){.app.started:is([data-step=score],[data-step=income],[data-step=down],[data-step=report],[data-step=car]) .vis{min-height:clamp(220px,37dvh,380px)}}
+@media (max-width:960px) and (max-height:700px){.app.started[data-step] .vis{min-height:clamp(200px,33dvh,300px)}.app.started[data-step=contact] .vis{min-height:0}}
 </style>
 </head>
 <body>
@@ -440,6 +454,7 @@ function paint(){
  $('#back').hidden=st.i===0;
  document.getElementById('app').classList.toggle('started',st.i>0);
  if(st.i===0)VSL.stop();
+ document.getElementById('app').dataset.step=s?s.id:'';
  let h='';
  if(s.id==='prog'){
   h=`<div class="q-k">Step 1 · Your program</div><h2 class="q-h">What brings you in today?</h2><p class="q-p">Pick the one that fits you best. We’ll tailor everything to it.</p>
@@ -497,7 +512,12 @@ const VSL=(()=>{const box=$('#vsl'),line=$('#vslLine'),bar=$('#vslBar'),pl=$('#v
  pl.onclick=()=>{if(!a)return;if(a.ended){start(k);return}if(a.paused){a.play();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}else a.pause();ui()};
  mu.onclick=()=>{if(!a)return;a.muted=!a.muted;ui()};
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&a&&!a.paused)a.pause()});
- return {start,ready,stop,get key(){return k}}})();
+ function auto(key){if(!load(key))return;a.currentTime=0;swapped=false;const im=document.querySelector('.vis-img.on');im&&(im.classList.remove('kb'),void im.offsetWidth,im.classList.add('kb'));
+  const go=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);ui()};
+  a.muted=false;const pr=a.play();
+  if(pr)pr.then(go).catch(()=>{a.muted=true;a.play().then(()=>{go();box.classList.add('needs-sound');
+    const un=()=>{if(a){a.muted=false;box.classList.remove('needs-sound');ui()}removeEventListener('pointerdown',un,true)};addEventListener('pointerdown',un,true)}).catch(()=>{ready(key)})});else go()}
+ return {start,ready,stop,auto,get key(){return k}}})();
 
 function bind(s){
  if(s.id==='prog'){document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{const p=PROGS.find(x=>x.k===t.dataset.p);st.prog=p;st.a.program=p.t;t.classList.add('sel');setVis(LP[p.k]?LP[p.k][0]:p.ph,p.t,p.h,p.p);if(VC[p.k])VSL.start(p.k);else VSL.stop();setTimeout(next,220)})}
@@ -551,7 +571,7 @@ const v0=st.prog||p0||PROGS[0];const v0i=(st.prog||p0)&&LP[v0.k]?LP[v0.k][0]:v0.
 if(p0){st.prog=p0;st.a.program=p0.t;st.i=1;$('#visEb').textContent=p0.t;$('#visH').innerHTML=p0.h;$('#visP').textContent=p0.p}
 else if(st.prog){$('#visEb').textContent=st.prog.t;$('#visH').innerHTML=st.prog.h;$('#visP').textContent=st.prog.p}
 paint();track('view',pk||'');
-if((p0||st.prog)&&st.i>0&&VC[(p0||st.prog).k])VSL.ready((p0||st.prog).k);
+if((p0||st.prog)&&st.i>0&&VC[(p0||st.prog).k]){const vk=(p0||st.prog).k;if(matchMedia('(max-width:960px)').matches)VSL.auto(vk);else VSL.ready(vk)}
 })();
 </script>
 </body>
