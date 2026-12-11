@@ -4406,13 +4406,13 @@ const PX=[
  {k:'inf',t:'Influencers',hook:'Drive something worth posting.',who:['Creators','Influencers','Personal brands'],how:['Show us your platform','Creator-friendly financing','Real content partnerships with OAB'],only:'Financing plus content collabs. Your audience is part of the deal.',ph:['lp-inf','real/oab-rangerover']}];
 const PX_CUES={"c2c":[24.39,[[0.3,2.88,"This is Credit to Car, from O Auto Brokers."],[3.3,7.58,"Start with fifteen hundred down, and drive away in a reliable car now."],[8.0,12.69,"Every on-time payment builds your credit, so your next car is the one you actually want."],[13.11,16.87,"No dealership runaround. One concierge, start to finish."],[17.29,20.05,"Answer a few questions, and we'll show you what you qualify for."],[21.02,23.79,"If you can dream it, you can drive it!"]]],"mom":[24.21,[[0.3,2.56,"Single moms, this one is for you."],[2.98,7.79,"School drop-offs, work, groceries. You need a car you can count on."],[8.21,12.76,"We match safe, reliable family cars with payments that fit a one-income home, and credit help comes built in."],[13.18,17.39,"You hold it down. We'll get you rolling."],[17.81,19.87,"Answer a few quick questions to see your options."],[20.84,23.61,"If you can dream it, you can drive it!"]]],"truck":[20.66,[[0.3,2.79,"Truck drivers, you keep this country moving."],[3.21,8.98,"W-2, 1099, or owner-operator. Every kind of road income counts with us."],[9.4,13.43,"We work with lenders who understand how you get paid, even if you're just starting out."],[13.85,16.32,"Tell us how you get paid, and we'll find the right fit."],[17.29,20.06,"If you can dream it, you can drive it!"]]],"credit":[23.87,[[0.3,4.12,"Repo? Bankruptcy? Collections? You're still a yes."],[4.54,8.98,"Low scores, no credit, or a rough past. That's every day for us."],[9.4,13.49,"We know which lenders say yes, and most answers come back within twenty-four hours."],[13.91,17.67,"Get transportation today, and rebuild toward the car you really want."],[18.09,19.53,"Let's start with what's on your report."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"vet":[23.87,[[0.3,4.2,"To every veteran and military family, thank you for your service."],[4.62,9.7,"Our Veterans Program gives you priority scheduling, and lenders who understand military pay."],[10.12,15.67,"Active duty, reserve, guard, or military spouse. Your service counts here."],[16.09,19.53,"Let us take care of the car, so you can take care of what matters."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"nurse":[24.52,[[0.3,4.26,"Nurses, you take care of everyone. Let us take care of you."],[4.68,12.22,"RN, LPN, CNA, or travel nurse. Your income counts, even with night and weekend shifts."],[12.64,17.49,"We build approvals around your schedule, and get you into a car that starts every time."],[17.91,20.18,"Tell us your role, and we'll match you in minutes."],[21.15,23.92,"If you can dream it, you can drive it!"]]],"inf":[19.95,[[0.3,2.85,"Creators, drive something worth posting."],[3.27,8.35,"Our Influencers Package pairs creator-friendly financing with real content partnerships."],[8.77,11.82,"Your audience is your business, and we treat it that way."],[12.24,15.61,"Show us your platform, and let's put you in a car that matches your brand."],[16.58,19.35,"If you can dream it, you can drive it!"]]]};
 const PXI=n=>n.includes('/')?'photos/'+n+'.jpg?v=2':'photos/lp/'+n+'.jpg?v=3';
-const PXV={rent:'DdXSp6qN-8t',c2c:'DcwrkbKOV9g',mom:'DdU6pTtNUUU',truck:'DXowugbjZp8',credit:'Dan56jfvSJU',vet:'Dap180JR4Nt',nurse:'Dcbxkttv358',inf:'DXowugbjZp8'};
+const PXV={rent:'DdXSp6qN-8t',c2c:'DcwrkbKOV9g',mom:'DevGH5CPBTr',truck:'DfsUi3eu16a',credit:'DfVcviwuSaQ',vet:'DgJGQjJRJGL',nurse:'Dan56jfvSJU',inf:'DfntqWXR2FL'};
 function pxHTML(){return `<section class="sec dark px12 px13" id="explained"><div class="wrap wide">
   <div class="px12-h rv"><div><span class="eb">Program guide</span><h2>Which program was <em>made for you?</em></h2></div>
     <p>Real clients, real keys. Tap a program to see it in action.</p></div>
   <div class="p13 rv">
     <ol class="p13-tabs" role="tablist">${PX.map((p,i)=>`<li><button type="button" role="tab" class="p13-t${i?'':' on'}" aria-selected="${i?'false':'true'}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${p.t}</button></li>`).join('')}</ol>
-    <div class="p13-v" id="pxS"><video id="pxV" muted playsinline loop autoplay preload="auto" poster="video/px/${PX[0].k}.jpg" src="video/px/${PX[0].k}.mp4"></video>
+    <div class="p13-v" id="pxS"><video id="pxV" muted playsinline loop autoplay preload="auto" poster="video/px/${PX[0].k}.jpg?v=2" src="video/px/${PX[0].k}.mp4?v=2"></video>
       <button type="button" class="p13-snd" id="pxSnd" aria-label="Watch with sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Watch with sound</span></button>
       <i class="p13-bar"><b id="pxBar"></b></i></div>
     <div class="p13-i" id="pxI"></div>
@@ -4426,7 +4426,7 @@ function pxInfo(p,i){return `<span class="p13-n">${String(i+1).padStart(2,'0')} 
   <div class="p13-cta"><a class="sq red" href="start/?p=${p.k}">See if I qualify ${ic('arrow')}</a><a class="p13-tx" href="${sms(PROGRAMS.find(q=>q.k===p.k)?.kw||'')}">or text us</a></div>`}
 function pxBind(){const S=document.getElementById('pxS');if(!S||S._b)return;S._b=1;let cur=0,full=false;
   const V=S.querySelector('#pxV'),I=document.getElementById('pxI'),snd=S.querySelector('#pxSnd'),bar=S.querySelector('#pxBar');
-  const prev=i=>{const k=PX[i].k;full=false;S.classList.remove('full');V.muted=true;V.loop=true;V.poster='video/px/'+k+'.jpg';V.src='video/px/'+k+'.mp4';V.play().catch(()=>{});snd.querySelector('span').textContent='Watch with sound'};
+  const prev=i=>{const k=PX[i].k;full=false;S.classList.remove('full');V.muted=true;V.loop=true;V.poster='video/px/'+k+'.jpg?v=2';V.src='video/px/'+k+'.mp4?v=2';V.play().catch(()=>{});snd.querySelector('span').textContent='Watch with sound'};
   const show=i=>{cur=i;prev(i);I.innerHTML=pxInfo(PX[i],i);I.classList.remove('in');void I.offsetWidth;I.classList.add('in');
     document.querySelectorAll('.p13-t').forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)})};
   snd.onclick=()=>{if(!full){full=true;S.classList.add('full');const id=PXV[PX[cur].k];V.loop=false;V.src='video/oab-'+id+'.mp4';V.muted=false;V.currentTime=0;V.play().catch(()=>{V.muted=true;V.play()});snd.querySelector('span').textContent='Pause';typeof track==='function'&&track('px_reel',PX[cur].k)}
@@ -5605,3 +5605,13 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 @media (prefers-reduced-motion:reduce){.p13-i.in>*{animation:none}}
 </style>
 <style>@media (max-width:760px){.px12-h p{flex:none!important}}.p13-tabs li{flex:none}</style>
+<style>
+/* program guide: bigger video, cleaner rhythm */
+.p13{grid-template-columns:200px minmax(340px,440px) minmax(0,1fr)!important;gap:clamp(28px,3.6vw,60px)!important;align-items:center!important}
+.p13-tabs{align-self:start}
+.p13-t:focus{outline:none}.p13-t:focus-visible{outline:none;color:#fff}
+.p13-i{max-width:540px}
+.p13-i h3{font-size:clamp(40px,4vw,62px)!important}
+@media (max-width:1100px){.p13{grid-template-columns:minmax(300px,400px) 1fr!important}}
+@media (max-width:700px){.p13{grid-template-columns:1fr!important}.p13-v{aspect-ratio:9/14!important;max-height:76vh}}
+</style>
