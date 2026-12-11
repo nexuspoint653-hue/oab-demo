@@ -3263,14 +3263,14 @@ function nav(r){
   const main=[['inventory','Inventory'],['lease','Lease specials'],['credit','Credit to Car'],['business','Business']];
   const all=[['home','Home'],['inventory','Inventory'],['lease','Lease specials'],['apply','Get approved'],['credit','Credit to Car'],['business','Business vehicles'],['services','Concierge'],['book','Book a visit'],['reviews','Reviews'],['about','About us']];
   return `<header class="nav solid" id="nav"><div class="nav-in">
-  <a class="logo" href="#home" aria-label="O Auto Brokers home"><span class="lgw"><span class="fx"><img class="lg" src="brand/oab-logo-160.png" alt="O Auto Brokers and Leasing logo" width="54" height="54"><i class="sheen"></i></span></span></a>
+  <a class="logo" href="#home" aria-label="O Auto Brokers home"><span class="lgw"><span class="fx"><img class="lg" src="brand/oab-logo-256.png" alt="O Auto Brokers and Leasing logo" width="54" height="54"><i class="sheen"></i></span></span></a>
   <nav class="nav-links" aria-label="Main">${main.map(l=>`<a href="#${l[0]}" class="${r===l[0]||(r.startsWith('car-')&&l[0]==='inventory')?'on':''}">${rl(l[1])}</a>`).join('')}
     <div class="dd" id="dd"><button type="button" aria-expanded="false">${rl('All pages')}<b>+</b></button><div class="ddm">${all.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}<a class="ddm-staff" href="https://oautobrokers.pages.dev/admin/" target="_blank" rel="noopener"><span class="gl"></span>${ic('lock')}<b>Staff login</b><i>OAB Hub ${ic('arrow')}</i></a></div></div></nav>
   <div class="nav-r"><a class="nav-cta" href="#apply"><span>Get approved</span></a><button class="burger" id="burger" aria-label="Open menu">${ic('menu')}</button></div></div></header>
   <div class="mnav" id="mnav"><button class="x" id="mx" aria-label="Close menu">${ic('x')}</button>${all.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}<a class="sq red" href="#apply" style="margin-top:20px">Get approved in 24 hours</a><a class="ddm-staff mob" href="https://oautobrokers.pages.dev/admin/" target="_blank" rel="noopener"><span class="gl"></span>${ic('lock')}<b>Staff login</b><i>OAB Hub ${ic('arrow')}</i></a></div>`;
 }
 function footer(){return `<footer class="foot"><div class="wrap"><div class="fgrid">
-  <div><a class="logo tech flogo" href="#home" style="font-weight:700;letter-spacing:.04em"><span class="lgw"><span class="fx"><img class="lg" src="brand/oab-logo-160.png" alt="O Auto Brokers and Leasing logo" width="72" height="72"><i class="sheen"></i></span></span>O Auto Brokers &amp; Leasing</a><p style="color:var(--on-dark-2);margin-top:16px;max-width:36ch;font-size:14px">Personal and business vehicles for every credit story. Rated ${BIZ.rating} from ${BIZ.reviews} Google reviews.</p>
+  <div><a class="logo tech flogo" href="#home" style="font-weight:700;letter-spacing:.04em"><span class="lgw"><span class="fx"><img class="lg" src="brand/oab-logo-256.png" alt="O Auto Brokers and Leasing logo" width="72" height="72"><i class="sheen"></i></span></span>O Auto Brokers &amp; Leasing</a><p style="color:var(--on-dark-2);margin-top:16px;max-width:36ch;font-size:14px">Personal and business vehicles for every credit story. Rated ${BIZ.rating} from ${BIZ.reviews} Google reviews.</p>
     <form class="news" id="news"><input id="newsE" value="jaylen.brooks@example.com" type="email" placeholder="Email for new lease specials" aria-label="Email"><button class="btn red sm" type="submit">Subscribe</button></form></div>
   <div><h4>Visit</h4><ul><li>${BIZ.addr}</li><li>${BIZ.city}</li><li style="margin-top:8px">${BIZ.phone}</li><li>info@oautobrokers.org</li></ul></div>
   <div><h4>Hours</h4><ul><li>Mon–Thu · 11 AM–6 PM</li><li>Fri · 11 AM–5 PM</li><li>Sat–Sun · Closed</li></ul></div>
@@ -3297,7 +3297,7 @@ function vHome(){
       <h1>Top-quality service<br>Zero games</h1>
       <div class="h2cta"><a class="sq red" href="#apply">Get approved</a><a class="sq wht" href="#book">Call ${BIZ.phone}</a></div>
     </div>
-    <div class="badge-o"><span class="bw"><span class="fx"><img src="brand/oab-logo-512.png" alt="O Auto Brokers and Leasing: If you can dream it, you can drive it" width="300" height="300"><i class="sheen"></i></span></span></div></div>
+    <div class="badge-o"><span class="bw"><span class="fx"><img src="brand/oab-logo-256.png" alt="O Auto Brokers and Leasing: If you can dream it, you can drive it" width="300" height="300"><i class="sheen"></i></span></span></div></div>
     <div class="wrap"><div class="bxs">
       <div class="bx"><i aria-hidden="true">DR</i><em class="bxn">01</em><b>24-hour approvals</b><span>Most files decided the next day</span></div>
       <div class="bx"><i aria-hidden="true">IV</i><em class="bxn">02</em><b>Credit to Car</b><span>Clients went from 540 to 793</span></div>
@@ -4406,44 +4406,36 @@ const PX=[
  {k:'inf',t:'Influencers',hook:'Drive something worth posting.',who:['Creators','Influencers','Personal brands'],how:['Show us your platform','Creator-friendly financing','Real content partnerships with OAB'],only:'Financing plus content collabs. Your audience is part of the deal.',ph:['lp-inf','real/oab-rangerover']}];
 const PX_CUES={"c2c":[24.39,[[0.3,2.88,"This is Credit to Car, from O Auto Brokers."],[3.3,7.58,"Start with fifteen hundred down, and drive away in a reliable car now."],[8.0,12.69,"Every on-time payment builds your credit, so your next car is the one you actually want."],[13.11,16.87,"No dealership runaround. One concierge, start to finish."],[17.29,20.05,"Answer a few questions, and we'll show you what you qualify for."],[21.02,23.79,"If you can dream it, you can drive it!"]]],"mom":[24.21,[[0.3,2.56,"Single moms, this one is for you."],[2.98,7.79,"School drop-offs, work, groceries. You need a car you can count on."],[8.21,12.76,"We match safe, reliable family cars with payments that fit a one-income home, and credit help comes built in."],[13.18,17.39,"You hold it down. We'll get you rolling."],[17.81,19.87,"Answer a few quick questions to see your options."],[20.84,23.61,"If you can dream it, you can drive it!"]]],"truck":[20.66,[[0.3,2.79,"Truck drivers, you keep this country moving."],[3.21,8.98,"W-2, 1099, or owner-operator. Every kind of road income counts with us."],[9.4,13.43,"We work with lenders who understand how you get paid, even if you're just starting out."],[13.85,16.32,"Tell us how you get paid, and we'll find the right fit."],[17.29,20.06,"If you can dream it, you can drive it!"]]],"credit":[23.87,[[0.3,4.12,"Repo? Bankruptcy? Collections? You're still a yes."],[4.54,8.98,"Low scores, no credit, or a rough past. That's every day for us."],[9.4,13.49,"We know which lenders say yes, and most answers come back within twenty-four hours."],[13.91,17.67,"Get transportation today, and rebuild toward the car you really want."],[18.09,19.53,"Let's start with what's on your report."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"vet":[23.87,[[0.3,4.2,"To every veteran and military family, thank you for your service."],[4.62,9.7,"Our Veterans Program gives you priority scheduling, and lenders who understand military pay."],[10.12,15.67,"Active duty, reserve, guard, or military spouse. Your service counts here."],[16.09,19.53,"Let us take care of the car, so you can take care of what matters."],[20.5,23.27,"If you can dream it, you can drive it!"]]],"nurse":[24.52,[[0.3,4.26,"Nurses, you take care of everyone. Let us take care of you."],[4.68,12.22,"RN, LPN, CNA, or travel nurse. Your income counts, even with night and weekend shifts."],[12.64,17.49,"We build approvals around your schedule, and get you into a car that starts every time."],[17.91,20.18,"Tell us your role, and we'll match you in minutes."],[21.15,23.92,"If you can dream it, you can drive it!"]]],"inf":[19.95,[[0.3,2.85,"Creators, drive something worth posting."],[3.27,8.35,"Our Influencers Package pairs creator-friendly financing with real content partnerships."],[8.77,11.82,"Your audience is your business, and we treat it that way."],[12.24,15.61,"Show us your platform, and let's put you in a car that matches your brand."],[16.58,19.35,"If you can dream it, you can drive it!"]]]};
 const PXI=n=>n.includes('/')?'photos/'+n+'.jpg?v=2':'photos/lp/'+n+'.jpg?v=3';
-function pxHTML(){const x=PX[0];return `<section class="sec dark px12" id="explained"><div class="wrap wide">
+const PXV={rent:'DdXSp6qN-8t',c2c:'DcwrkbKOV9g',mom:'DdU6pTtNUUU',truck:'DXowugbjZp8',credit:'Dan56jfvSJU',vet:'Dap180JR4Nt',nurse:'Dcbxkttv358',inf:'DXowugbjZp8'};
+function pxHTML(){return `<section class="sec dark px12 px13" id="explained"><div class="wrap wide">
   <div class="px12-h rv"><div><span class="eb">Program guide</span><h2>Which program was <em>made for you?</em></h2></div>
-    <p>Tap a program and hear how it works in 20 seconds. Nobody else in Michigan puts all of these under one roof.</p></div>
-  <div class="px12-b rv">
-    <div class="px12-tabs" role="tablist">${PX.map((p,i)=>`<button type="button" role="tab" class="px12-t${i?'':' on'}" aria-selected="${i?'false':'true'}" data-i="${i}"><span class="px12-tn">${String(i+1).padStart(2,'0')}</span><span class="px12-tt"><b>${p.t}</b><small>${p.hook}</small></span></button>`).join('')}</div>
-    <div class="px12-s" id="pxS">
-      <div class="px12-m"><img class="on" id="pxA" src="${PXI(x.ph[0])}" alt="" loading="lazy"><img id="pxB" alt="" loading="lazy"><span class="px12-sh"></span>
-        <div class="px12-cap"><p id="pxCap"></p><div class="px12-ctl"><button type="button" class="px12-pl" id="pxPl" aria-label="Play 20-second overview"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><div class="px12-bar" id="pxBar"></div><span class="px12-lb" id="pxLb">Hear it in 20s</span></div></div></div>
-      <div class="px12-i" id="pxI"></div>
-    </div>
+    <p>Real clients, real keys. Tap a program to see it in action.</p></div>
+  <div class="p13 rv">
+    <ol class="p13-tabs" role="tablist">${PX.map((p,i)=>`<li><button type="button" role="tab" class="p13-t${i?'':' on'}" aria-selected="${i?'false':'true'}" data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span>${p.t}</button></li>`).join('')}</ol>
+    <div class="p13-v" id="pxS"><video id="pxV" muted playsinline loop autoplay preload="auto" poster="video/px/${PX[0].k}.jpg" src="video/px/${PX[0].k}.mp4"></video>
+      <button type="button" class="p13-snd" id="pxSnd" aria-label="Watch with sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Watch with sound</span></button>
+      <i class="p13-bar"><b id="pxBar"></b></i></div>
+    <div class="p13-i" id="pxI"></div>
   </div>
 </div></section>`}
-function pxInfo(p){return `<span class="px12-k">${p.t}</span><h3>${p.hook}</h3>
-  <div class="px12-who">${p.who.map(w=>`<span>${w}</span>`).join('')}</div>
-  <ol class="px12-how">${p.how.map(h=>`<li>${h}</li>`).join('')}</ol>
-  <div class="px12-only"><b>Only at O Auto Brokers</b><span>${p.only}</span></div>
-  <div class="px12-cta"><a class="sq red" href="start/?p=${p.k}">See if I qualify ${ic('arrow')}</a><a class="px12-tx" href="${sms(PROGRAMS.find(q=>q.k===p.k)?.kw||'')}">or text us</a></div>`}
-function pxBind(){const S=document.getElementById('pxS');if(!S||S._b)return;S._b=1;let cur=0,a=null,raf=0,sw=false;
-  const I=S.querySelector('#pxI'),cap=S.querySelector('#pxCap'),bar=S.querySelector('#pxBar'),pl=S.querySelector('#pxPl'),lb=S.querySelector('#pxLb');
-  const P_IC='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',PA_IC='<svg viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
-  const img=n=>{const A=S.querySelector('#pxA'),B=S.querySelector('#pxB'),on=A.classList.contains('on')?A:B,off=on===A?B:A;if(on.dataset.n===n)return;off.onload=()=>{off.classList.add('on');on.classList.remove('on')};off.dataset.n=n;off.src=PXI(n);if(off.complete&&off.naturalWidth)off.onload()};
-  const stop=()=>{if(a){a.pause();a=null}cancelAnimationFrame(raf);S.classList.remove('playing');pl.innerHTML=P_IC;lb.textContent='Hear it in 20s';cap.textContent='';bar.innerHTML=''};
-  const show=i=>{stop();cur=i;sw=false;const p=PX[i];S.classList.toggle('nocue',!PX_CUES[p.k]);S.querySelector('#pxA').dataset.n||(S.querySelector('#pxA').dataset.n=PX[0].ph[0]);img(p.ph[0]);I.innerHTML=pxInfo(p);I.classList.remove('in');void I.offsetWidth;I.classList.add('in');
-    document.querySelectorAll('.px12-t').forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)})};
-  const tick=()=>{if(!a)return;const k=PX[cur].k,c=PX_CUES[k],t=a.currentTime;let ci=c[1].findIndex(x=>t<x[1]+.42);if(ci<0)ci=c[1].length-1;
-    if(cap.dataset.i!=ci){cap.dataset.i=ci;cap.innerHTML=c[1][ci][2].split(' ').map((w,j)=>`<span style="animation-delay:${j*.04}s">${w}</span>`).join(' ')}
-    [...bar.children].forEach((sp,j)=>{const x=c[1][j],f=t>=x[1]+.42?1:t<=x[0]?0:(t-x[0])/(x[1]+.42-x[0]);sp.firstChild.style.transform='scaleX('+Math.min(1,f)+')'});
-    lb.textContent=Math.max(0,Math.ceil(c[0]-t))+'s';
-    if(!sw&&t>c[0]*.5){sw=true;img(PX[cur].ph[1])}
-    raf=requestAnimationFrame(tick)};
-  const play=()=>{const k=PX[cur].k,c=PX_CUES[k];if(!c)return;a=new Audio('vsl/'+k+'.mp3?v=4');bar.innerHTML=c[1].map(x=>`<span style="flex:${(x[1]-x[0]+.42).toFixed(2)}"><i></i></span>`).join('');cap.dataset.i='';
-    a.onended=()=>{cancelAnimationFrame(raf);S.classList.remove('playing');pl.innerHTML=P_IC;lb.textContent='Replay';a=null};
-    a.play().catch(()=>{});S.classList.add('playing');pl.innerHTML=PA_IC;raf=requestAnimationFrame(tick);typeof track==='function'&&track('px_play',k)};
-  pl.onclick=()=>{if(a&&!a.paused){a.pause();pl.innerHTML=P_IC;cancelAnimationFrame(raf)}else if(a){a.play();pl.innerHTML=PA_IC;raf=requestAnimationFrame(tick)}else play()};
-  document.querySelectorAll('.px12-t').forEach(t=>t.onclick=()=>{show(+t.dataset.i);if(matchMedia('(max-width:760px)').matches)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
-  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&a){a.pause();pl.innerHTML=P_IC;cancelAnimationFrame(raf)}}),{threshold:0}).observe(S);
+function pxInfo(p,i){return `<span class="p13-n">${String(i+1).padStart(2,'0')} <em>/ ${String(PX.length).padStart(2,'0')}</em></span>
+  <h3>${p.t}</h3><p class="p13-hook">${p.hook.replace(/^Most popular · /,'')}</p>
+  <p class="p13-who"><b>For</b>${p.who.join(', ')}</p>
+  <ol class="p13-how">${p.how.map(h=>`<li>${h}</li>`).join('')}</ol>
+  <p class="p13-only">${p.only}</p>
+  <div class="p13-cta"><a class="sq red" href="start/?p=${p.k}">See if I qualify ${ic('arrow')}</a><a class="p13-tx" href="${sms(PROGRAMS.find(q=>q.k===p.k)?.kw||'')}">or text us</a></div>`}
+function pxBind(){const S=document.getElementById('pxS');if(!S||S._b)return;S._b=1;let cur=0,full=false;
+  const V=S.querySelector('#pxV'),I=document.getElementById('pxI'),snd=S.querySelector('#pxSnd'),bar=S.querySelector('#pxBar');
+  const prev=i=>{const k=PX[i].k;full=false;S.classList.remove('full');V.muted=true;V.loop=true;V.poster='video/px/'+k+'.jpg';V.src='video/px/'+k+'.mp4';V.play().catch(()=>{});snd.querySelector('span').textContent='Watch with sound'};
+  const show=i=>{cur=i;prev(i);I.innerHTML=pxInfo(PX[i],i);I.classList.remove('in');void I.offsetWidth;I.classList.add('in');
+    document.querySelectorAll('.p13-t').forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)})};
+  snd.onclick=()=>{if(!full){full=true;S.classList.add('full');const id=PXV[PX[cur].k];V.loop=false;V.src='video/oab-'+id+'.mp4';V.muted=false;V.currentTime=0;V.play().catch(()=>{V.muted=true;V.play()});snd.querySelector('span').textContent='Pause';typeof track==='function'&&track('px_reel',PX[cur].k)}
+    else if(V.paused){V.play();snd.querySelector('span').textContent='Pause'}else{V.pause();snd.querySelector('span').textContent='Play'}};
+  V.addEventListener('timeupdate',()=>{bar.style.transform='scaleX('+(V.duration?V.currentTime/V.duration:0)+')'});
+  V.addEventListener('ended',()=>{if(full)prev(cur)});
+  document.querySelectorAll('.p13-t').forEach(t=>t.onclick=()=>{show(+t.dataset.i);if(matchMedia('(max-width:900px)').matches)t.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!full)V.play().catch(()=>{})}else V.pause()}),{threshold:.2}).observe(S);
   show(0)}
-
 function igHTML(){return `<section class="sec dark ig12" id="instagram"><div class="wrap wide">
   <div class="ig12-h"><div class="rv"><span class="eb">@oautobrokers</span><h2 class="ig12-m">If you can dream it,<br><em>you can drive it.</em></h2></div>
     <a class="ig12-f rv" href="https://instagram.com/oautobrokers" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".9" fill="currentColor"/></svg><span>Follow the OAB family</span></a></div>
@@ -5289,10 +5281,10 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 }
 @media (prefers-reduced-motion:reduce){#root .bxh .ph img{animation:none!important}}
 /* bigger logo in the nav, site-wide */
-.nav .logo .lg{width:66px!important;height:66px!important}
-.nav-in{height:84px!important}
-@media (max-width:1100px){.nav .logo .lg{width:58px!important;height:58px!important}.nav-in{height:76px!important}}
-@media (max-width:560px){.nav .logo .lg{width:52px!important;height:52px!important}.nav-in{height:68px!important}}
+#nav .logo .lg,#nav .logo img.lg,.nav .logo .lg{width:86px!important;height:86px!important;box-shadow:none!important;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));image-rendering:auto}
+.nav-in{height:100px!important}
+@media (max-width:1100px){#nav .logo .lg,#nav .logo img.lg,.nav .logo .lg{width:74px!important;height:74px!important}.nav-in{height:90px!important}}
+@media (max-width:560px){#nav .logo .lg,#nav .logo img.lg,.nav .logo .lg{width:62px!important;height:62px!important}.nav-in{height:76px!important}}
 </style>
 <style>
 /* ===== Car payment help v13 (interactive) ===== */
@@ -5579,3 +5571,37 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 @media (max-width:600px){#toast.toast,.toast{right:16px!important;left:16px!important;max-width:none}}
 </style>
 <style>[data-fav].on svg{fill:#d7262b;stroke:#d7262b;color:#d7262b}[data-fav]{transition:transform .2s}[data-fav].on{transform:scale(1.08)}</style>
+<style>
+/* program guide v13: reel video, flat editorial content, no pills/boxes */
+.px13 .px12-h p{max-width:360px}
+.p13{display:grid;grid-template-columns:230px minmax(280px,360px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:10px}
+.p13-tabs{list-style:none;margin:0;padding:0;border-top:1px solid #222}
+.p13-t{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #222;padding:15px 0 15px 14px;color:#8d8f94;font-size:15.5px;font-weight:600;position:relative;transition:color .25s,padding .25s;cursor:pointer}
+.p13-t span{font-family:var(--f-tech);font-size:11px;letter-spacing:.1em;color:#5d5f64;transition:color .25s}
+.p13-t::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:#d7262b;transform:scaleY(0);transition:transform .3s}
+.p13-t:hover{color:#fff}
+.p13-t.on{color:#fff;padding-left:20px}.p13-t.on span{color:#d7262b}.p13-t.on::before{transform:none}
+.p13-v{position:relative;aspect-ratio:9/16;background:#0b0b0c;overflow:hidden;border-radius:3px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.p13-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.p13-v::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.p13-snd{position:absolute;left:14px;bottom:18px;z-index:2;display:flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 12px;background:#fff;color:#111;border:0;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s}
+.p13-snd:hover{background:#f1f1f1}.p13-snd svg{width:16px;height:16px}
+.p13-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:2}.p13-bar b{display:block;height:100%;background:#d7262b;transform-origin:left;transform:scaleX(0)}
+.p13-i{padding-top:6px;max-width:520px}
+.p13-i.in>*{animation:pxIn .55s cubic-bezier(.2,.8,.2,1) both}
+.p13-i.in>*:nth-child(2){animation-delay:.04s}.p13-i.in>*:nth-child(3){animation-delay:.08s}.p13-i.in>*:nth-child(4){animation-delay:.12s}.p13-i.in>*:nth-child(5){animation-delay:.16s}.p13-i.in>*:nth-child(6){animation-delay:.2s}.p13-i.in>*:nth-child(7){animation-delay:.24s}
+.p13-n{font-family:var(--f-tech);font-size:12px;letter-spacing:.14em;color:#d7262b}.p13-n em{font-style:normal;color:#5d5f64}
+.p13-i h3{font-family:var(--f-title);font-size:clamp(34px,3.4vw,52px);line-height:.98;text-transform:uppercase;color:#fff;margin-top:12px}
+.p13-hook{font-size:18px;line-height:1.5;color:#d6d6d8;margin-top:14px}
+.p13-who{margin-top:22px;font-size:14.5px;color:#a7a9ae;line-height:1.6}.p13-who b{display:inline-block;margin-right:10px;font-family:var(--f-tech);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.p13-how{list-style:none;margin:22px 0 0;padding:0;counter-reset:h;border-top:1px solid #222}
+.p13-how li{counter-increment:h;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:14px 0;border-bottom:1px solid #222;font-size:15.5px;color:#eee}
+.p13-how li::before{content:counter(h,decimal-leading-zero);font-family:var(--f-tech);font-size:12px;letter-spacing:.1em;color:#d7262b}
+.p13-only{margin-top:22px;padding-left:16px;border-left:2px solid #d7262b;font-size:15px;line-height:1.55;color:#cfcfd2}
+.p13-cta{display:flex;align-items:center;gap:22px;margin-top:28px}.p13-cta .sq{height:52px}
+.p13-tx{font-size:14px;color:#fff;border-bottom:1px solid #d7262b;padding-bottom:2px}
+@media (max-width:1100px){.p13{grid-template-columns:minmax(260px,340px) 1fr}.p13-tabs{grid-column:1/-1;display:flex;overflow-x:auto;scrollbar-width:none;border:0;border-bottom:1px solid #222;gap:22px}.p13-tabs::-webkit-scrollbar{display:none}.p13-t{border:0;padding:12px 0!important;white-space:nowrap}.p13-t::before{top:auto;bottom:-1px;left:0;right:0;width:auto;height:2px;transform:scaleX(0)}.p13-t.on::before{transform:none}}
+@media (max-width:700px){.p13{grid-template-columns:1fr;gap:22px}.p13-tabs{margin:0 -16px;padding:0 16px}.p13-v{aspect-ratio:4/5;max-height:70vh}.p13-i h3{font-size:34px}.p13-hook{font-size:16px}.p13-cta{flex-direction:column;align-items:stretch;text-align:center}.p13-cta .sq{width:100%}}
+@media (prefers-reduced-motion:reduce){.p13-i.in>*{animation:none}}
+</style>
+<style>@media (max-width:760px){.px12-h p{flex:none!important}}.p13-tabs li{flex:none}</style>
