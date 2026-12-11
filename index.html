@@ -3319,7 +3319,7 @@ function vHome(){
     <div class="pbx-wall" aria-hidden="true"><div class="pbx-tilt" id="pbWall">${pbWall(0)}</div></div>
   </div></section>
   ${ldHTML(pop)}
-  <div class="brands br2" aria-label="Brands we work with"><div class="br2-vp"><div class="br2-tr">${[0,1].map(k=>[['Buick','logo-buick.png','b-buick'],['Chevrolet','si-chevrolet.svg','b-chevy'],['GMC','logo-gmc.png','b-gmc'],['Cadillac','si-cadillac.svg','b-cad'],['Ford','si-ford.svg','b-ford'],['Chrysler','si-chrysler.svg','b-chrys'],['BMW','si-bmw.svg','b-bmw'],['Mercedes-Benz','si-mercedes.svg','b-benz'],['Kia','si-kia.svg','b-kia']].map(([b,f,c])=>`<div class="br2-i"${k?' aria-hidden="true"':''}><img class="${c}" src="brand/${f}?v=2" alt="${k?'':b}" loading="lazy"></div>`).join('')).join('')}</div></div></div>
+  <div class="brands br2" aria-label="Brands we work with"><div class="br2-vp"><div class="br2-tr">${[0,1].map(k=>['Cadillac','Ram','Lincoln','Buick','Ford','Chevrolet','Jeep','GMC','Hummer EV','Dodge'].map(b=>{const L={Chevrolet:'chevrolet',Ford:'ford',Lincoln:'lincoln',Jeep:'jeep',Cadillac:'cadillac',Buick:'buick',GMC:'gmc',Dodge:'dodge',Ram:'ram','Hummer EV':'hummer'}[b];return `<div class="br2-i"${k?' aria-hidden="true"':''}>${L?`<img class="lg-${L}" src="brand/logo-${L}.png" alt="${k?'':b}" loading="lazy">`:`<span class="br2-w w-${b.toLowerCase().replace(/\s+/g,'')}">${b}</span>`}</div>`}).join('')).join('')}</div></div></div>
 
 
 
@@ -5506,15 +5506,6 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 </style>
 <style>.px12-s.nocue .px12-ctl{display:none}.px12-s.nocue .px12-cap p{display:none}</style>
 <style>.pg12-c.pop{border-color:#d7262b!important;box-shadow:0 0 0 1px #d7262b,0 24px 50px -30px rgba(215,38,43,.55)!important}.pg12-c.pop .pg12-tag{background:#d7262b!important;color:#fff!important;padding:4px 9px;border-radius:999px}</style>
-<style>
-/* brands strip: Buick, Chevy, GMC, Cadillac, Ford, Chrysler, BMW, Mercedes-Benz, Kia — one silver style */
-.br2-i img{max-width:70%!important;object-fit:contain}
-.br2-i .b-buick,.br2-i .b-gmc{filter:grayscale(1) brightness(1.35)!important}
-.br2-i .b-buick{height:70px!important}.br2-i .b-gmc{height:34px!important}
-.br2-i .b-chevy{height:62px!important}.br2-i .b-cad{height:72px!important}.br2-i .b-ford{height:72px!important}
-.br2-i .b-chrys{height:80px!important}.br2-i .b-bmw{height:54px!important}.br2-i .b-benz{height:54px!important}.br2-i .b-kia{height:72px!important}
-@media (max-width:760px){.br2-i .b-buick{height:50px!important}.br2-i .b-cad,.br2-i .b-ford,.br2-i .b-kia,.br2-i .b-chrys{height:56px!important}.br2-i .b-chevy{height:48px!important}.br2-i .b-bmw,.br2-i .b-benz{height:42px!important}.br2-i .b-gmc{height:26px!important}}
-</style>
 <style>
 /* vehicle detail: DriveMatch-style offer layout */
 .dm{background:#F6F7F8;color:#14161A;padding:calc(var(--nav-h,96px) + 24px) 0 80px}
