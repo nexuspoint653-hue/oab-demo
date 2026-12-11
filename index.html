@@ -3088,7 +3088,7 @@ function vDetail(id){
   <a class="dm-back" href="#inventory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to inventory</a>
   <span class="dm-eb">${c.type} offer · ${c.id}</span>
   <h1 class="dm-h">${esc(name)}</h1>
-  <div class="dm-tags"><span>${c.type}</span><span>${c.body}</span><span>${c.drive}</span><span class="ok">Bad credit welcome</span></div>
+  <p class="dm-meta">${c.type} · ${c.body} · ${c.drive} · Bad credit welcome</p>
   <div class="dm-main">
     <div class="dm-l">
       <div class="dm-gal" id="gal">
@@ -3112,13 +3112,13 @@ function vDetail(id){
       <h3 class="dm-k">The car</h3>
       <dl class="dm-tbl">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(String(r[1]))}</dd></div>`).join('')}</dl>
       <h3 class="dm-k" style="margin-top:22px">Included with your deal</h3>
-      <div class="dm-chips">${inc.map((x,i)=>`<span class="${i>3?'more':''}">${x}</span>`).join('')}<button type="button" class="dm-sm" onclick="this.parentElement.classList.add('all');this.remove()">Show ${inc.length-4} more</button></div>
+      <ul class="dm-inc">${inc.map(x=>`<li>${ic('check')}${x}</li>`).join('')}</ul>
       <div class="dm-help"><span class="av">OR</span><div><b>Orlando · Owner</b><small>Replies within the hour · (248) 864-8387</small></div></div>
       <div class="dm-act"><button type="button" class="dm-b2" id="ask">Ask about this car</button><a class="dm-b1" href="start/" data-car="${c.id}">Get pre-qualified ${ic('arrow')}</a></div>
     </div>
   </div>
   <div class="dm-row">
-    <div class="dm-alt"><span>${esc(name)}</span><b>Like this price but want a different build?</b><p>This offer isn’t tied to one car. Tell us the color and options you want and we’ll match it from our dealer network.</p><strong>From ${fmt(c.pay)}/mo + tax</strong><a class="dm-b1" href="start/">Tell us what you want ${ic('arrow')}</a></div>
+    
     ${sim.map(card).join('')}
   </div>
   </div></section>`;
@@ -5550,4 +5550,19 @@ const r=document.getElementById('root');if(r)new MutationObserver(()=>setTimeout
 .dm-cb{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:auto;padding-top:10px}.dm-cb a{height:40px;font-size:13px;padding:0 10px}
 @media (max-width:1000px){.dm-main{grid-template-columns:1fr}.dm-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.dm{padding-top:88px!important}.dm-main{padding:14px;border-radius:18px}.dm-row{grid-template-columns:1fr}.dm-tbl div{grid-template-columns:110px 1fr}.dm-act a,.dm-act button{flex:1}.dm-p.big b{font-size:40px}}
+</style>
+<style>
+/* detail page: no pills, no dashed boxes, site-style square CTAs */
+.dm-meta{margin-top:10px!important;font-size:12.5px!important;font-weight:600!important;letter-spacing:.12em;text-transform:uppercase;color:#6b7078!important}
+.dm-inc{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.dm-inc li{display:flex;align-items:center;gap:8px;font-size:14px;color:#14161A}.dm-inc svg{width:15px;height:15px;color:#d7262b;flex:none}
+.dm-b1,.dm-b2{border-radius:0!important;height:48px!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}
+.dm-b2{border:1px solid #14161A!important}
+.dm-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.dm-dots i.on{width:7px!important;border-radius:50%!important}
+.dm-ar{border-radius:0!important}
+.dm-help{border-radius:0!important}.dm-help .av{border-radius:0!important}
+.dm-main,.dm-c{border-radius:4px!important}.dm-gal,.dm-img,.dm-ths .th{border-radius:2px!important}
+@media (max-width:1000px){.dm-row{grid-template-columns:1fr!important}}
+@media (max-width:600px){.dm-inc{grid-template-columns:1fr}}
 </style>
