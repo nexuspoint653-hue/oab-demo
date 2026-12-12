@@ -5652,3 +5652,89 @@ mv();new MutationObserver(mv).observe(document.getElementById('root'),{childList
  .p13-i h3{font-size:clamp(36px,3.2vw,52px)!important}
 }
 </style>
+<!-- promo popup v1 + backend lockdown (Adam, 12/11) -->
+<style>
+a[href*="/admin/"]{display:none!important}
+.pm-o{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:rgba(5,5,5,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .45s ease}
+.pm-o.on{opacity:1}
+.pm{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);width:min(880px,100%);max-height:calc(100dvh - 48px);background:#0B0B0C;color:#F3F3F0;border:1px solid rgba(255,255,255,.08);border-radius:4px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(18px) scale(.985);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.pm-o.on .pm{transform:none}
+.pm-ph{position:relative;min-height:500px;background:#111 url('photos/oab-ig-sign.jpg') center 28%/cover no-repeat}
+.pm-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,0) 55%,rgba(11,11,12,.85))}
+.pm-ph p{position:absolute;left:24px;right:24px;bottom:20px;z-index:1;margin:0;font:500 13px/1.45 var(--f-sub,system-ui);color:rgba(243,243,240,.82)}
+.pm-ph p b{display:block;color:#fff;font-weight:700;margin-bottom:2px}
+.pm-b{padding:48px 44px 36px;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.pm-e{font:600 11px/1 var(--f-tech,system-ui);letter-spacing:.18em;text-transform:uppercase;color:#D7262B;margin:0 0 18px}
+.pm-o .pm h2{font:700 36px/1.04 var(--f-title,system-ui)!important;letter-spacing:-.01em!important;margin:0 0 14px!important;text-wrap:balance}
+.pm h2 em{font-style:normal;color:#D7262B}
+.pm-l{font:400 15px/1.55 var(--f-sub,system-ui);color:rgba(243,243,240,.72);margin:0 0 26px;max-width:36ch}
+.pm form{display:grid;gap:12px}
+.pm label{display:block;font:600 11px/1 var(--f-tech,system-ui);letter-spacing:.12em;text-transform:uppercase;color:rgba(243,243,240,.55);margin:0 0 8px}
+.pm input{width:100%;box-sizing:border-box;height:52px;padding:0 16px;background:#141416;border:1px solid rgba(255,255,255,.12);border-radius:2px;color:#fff;font:500 16px/1 var(--f-sub,system-ui);outline:none;transition:border-color .2s}
+.pm input:focus{border-color:rgba(255,255,255,.55)}
+.pm input.bad{border-color:#D7262B;background:#1a1112}
+.pm-go{margin-top:8px;height:54px;border:0;border-radius:2px;background:#D7262B;color:#fff;font:700 14px/1 var(--f-tech,system-ui);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.pm-go:hover{background:#B81E23}
+.pm-s{font:400 12px/1.5 var(--f-sub,system-ui);color:rgba(243,243,240,.45);margin:14px 0 0}
+.pm-no{align-self:flex-start;margin-top:18px;background:none;border:0;padding:0;color:rgba(243,243,240,.6);font:500 13px/1 var(--f-sub,system-ui);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pm-no:hover{color:#fff}
+.pm-x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;display:grid;place-items:center;background:rgba(11,11,12,.6);border:1px solid rgba(255,255,255,.14);border-radius:2px;color:#fff;cursor:pointer}
+.pm-x:hover{border-color:#fff}
+.pm-ok h2{margin-bottom:12px}
+@media(max-width:760px){
+ .pm-o{align-items:center;padding:16px}
+ .pm{grid-template-columns:1fr;max-height:calc(100dvh - 32px)}
+ .pm-ph{min-height:0;height:190px;background-position:center 22%}
+ .pm-ph p{display:none}
+ .pm-b{padding:26px 22px 24px}
+ .pm-e{margin-bottom:12px}
+ .pm-o .pm h2{font-size:28px!important}
+ .pm-l{font-size:14px;margin-bottom:18px}
+ .pm input{height:50px}
+}
+@media(max-width:760px) and (max-height:700px){.pm-ph{height:130px}}
+</style>
+<script>
+(function(){
+ var K='oab_promo_v1',DAYS=7;
+ function seen(){try{var t=+localStorage.getItem(K);return t&&Date.now()-t<DAYS*864e5}catch(e){return false}}
+ function mark(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+ if(seen()||/[?&]nopromo/.test(location.search))return;
+ var o,last;
+ function close(){if(!o)return;mark();o.classList.remove('on');document.removeEventListener('keydown',key);setTimeout(function(){o&&o.remove();o=null;document.documentElement.style.overflow='';last&&last.focus&&last.focus()},450)}
+ function key(e){if(e.key==='Escape')close()}
+ function fmt(v){var d=v.replace(/\D/g,'').replace(/^1/,'').slice(0,10);if(d.length<4)return d;if(d.length<7)return'('+d.slice(0,3)+') '+d.slice(3);return'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6)}
+ function open(){
+  if(o||seen())return;last=document.activeElement;
+  o=document.createElement('div');o.className='pm-o';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','pmH');
+  o.innerHTML='<div class="pm"><button class="pm-x" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg></button>'+
+  '<div class="pm-ph" role="img" aria-label="O Auto Brokers client with her new car"><p><b>Delivered this week.</b>Real clients, real keys. Metro Detroit.</p></div>'+
+  '<div class="pm-b" id="pmB"><p class="pm-e">This month only · New clients</p><h2 id="pmH">$500 off your <em>down payment.</em></h2>'+
+  '<p class="pm-l">Leave your number and email. We’ll text your offer code and a free look at your best path to a car. Any credit welcome.</p>'+
+  '<form novalidate><div><label for="pmP">Mobile number</label><input id="pmP" type="tel" inputmode="tel" autocomplete="tel" placeholder="(313) 555-0123"></div>'+
+  '<div><label for="pmE">Email</label><input id="pmE" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com"></div>'+
+  '<button class="pm-go" type="submit">Claim my $500 off</button></form>'+
+  '<p class="pm-s">No hard credit pull. No spam. Reply STOP anytime. One offer per household.</p>'+
+  '<button class="pm-no" type="button">No thanks, I’ll pay full price</button></div></div>';
+  document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){o.classList.add('on')})});
+  var p=o.querySelector('#pmP'),m=o.querySelector('#pmE');
+  p.addEventListener('input',function(){p.value=fmt(p.value);p.classList.remove('bad')});
+  m.addEventListener('input',function(){m.classList.remove('bad')});
+  o.querySelector('.pm-x').onclick=close;o.querySelector('.pm-no').onclick=close;
+  o.addEventListener('click',function(e){if(e.target===o)close()});
+  document.addEventListener('keydown',key);
+  o.querySelector('form').addEventListener('submit',function(e){e.preventDefault();
+   var okP=p.value.replace(/\D/g,'').length===10,okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim());
+   p.classList.toggle('bad',!okP);m.classList.toggle('bad',!okE);if(!okP){p.focus();return}if(!okE){m.focus();return}
+   try{var L=JSON.parse(localStorage.getItem('oab_leads')||'[]');L.unshift({ts:Date.now(),source:'promo-popup',offer:'$500 off down payment',phone:p.value,email:m.value.trim(),page:location.href});localStorage.setItem('oab_leads',JSON.stringify(L.slice(0,200)))}catch(err){}
+   mark();
+   o.querySelector('#pmB').innerHTML='<div class="pm-ok"><p class="pm-e">You’re in</p><h2 id="pmH">Your $500 is <em>locked in.</em></h2><p class="pm-l">We’ll text '+p.value+' with your code shortly. Want to move faster? Get pre-qualified in about 2 minutes.</p><a class="pm-go" href="start/?src=promo" style="display:grid;place-items:center;text-decoration:none">Get pre-qualified</a><button class="pm-no" type="button">Keep browsing</button></div>';
+   o.querySelector('.pm-no').onclick=close;
+  });
+  setTimeout(function(){p.focus({preventScroll:true})},500);
+ }
+ function arm(){setTimeout(open,2500)}
+ if(document.readyState==='complete')arm();else window.addEventListener('load',arm);
+})();
+</script>
